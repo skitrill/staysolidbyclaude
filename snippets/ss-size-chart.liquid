@@ -1,0 +1,40 @@
+{%- comment -%}
+  STAYSOLID size chart -- the same chart as moderndayreligion.ws
+  (blocks/size-chart.liquid there): a collapsible "Size chart" under the
+  options, closed by default, opening to an EU-sized table in cm.
+
+  Tops (tees, crews, hoodies) or bottoms (shorts, pants, briefs...): the
+  bottoms table is used when the product's Type or any Tag contains one of
+  the bottoms keywords below; otherwise the tops table. The tables and the
+  note are the same as MDR's.
+
+  Styles: assets/staysolid-system.css §42.
+{%- endcomment -%}
+{%- liquid
+  assign bottoms_keywords = 'short,pant,trouser,bottom,jean,cargo,sweatpant,jort,brief,boxer,underwear'
+  assign type_str = product.type | downcase
+  assign tags_str = product.tags | join: ',' | downcase
+  assign title_str = product.title | downcase
+  assign is_bottoms = false
+  assign keyword_list = bottoms_keywords | split: ','
+  for keyword in keyword_list
+    if type_str contains keyword or tags_str contains keyword or title_str contains keyword
+      assign is_bottoms = true
+      break
+    endif
+  endfor
+-%}
+<details class="ss-size-chart" data-chart="{% if is_bottoms %}bottoms{% else %}tops{% endif %}">
+  <summary class="ss-size-chart__trigger">
+    <span>size chart</span>
+    <span class="ss-size-chart__icon" aria-hidden="true"></span>
+  </summary>
+  <div class="ss-size-chart__content">
+    {%- if is_bottoms -%}
+      <table><thead><tr><th>EU</th><th>Waist</th><th>Hip</th><th>Inseam</th><th>Leg opening</th></tr></thead><tbody><tr><td>44 (XS)</td><td>72</td><td>90</td><td>18.5</td><td>28</td></tr><tr><td>46 (S)</td><td>77</td><td>95</td><td>19</td><td>29</td></tr><tr><td>48 (M)</td><td>82</td><td>100</td><td>19.5</td><td>30</td></tr><tr><td>50 (L)</td><td>87</td><td>105</td><td>20</td><td>31</td></tr><tr><td>52 (XL)</td><td>92</td><td>110</td><td>20.5</td><td>32</td></tr><tr><td>54 (XXL)</td><td>97</td><td>115</td><td>21</td><td>33</td></tr></tbody></table>
+    {%- else -%}
+      <table><thead><tr><th>EU</th><th>Chest</th><th>Shoulder</th><th>Length</th><th>Sleeve</th></tr></thead><tbody><tr><td>44 (XS)</td><td>96</td><td>43</td><td>68</td><td>21</td></tr><tr><td>46 (S)</td><td>100</td><td>44</td><td>70</td><td>21.5</td></tr><tr><td>48 (M)</td><td>104</td><td>45</td><td>72</td><td>22</td></tr><tr><td>50 (L)</td><td>108</td><td>46</td><td>74</td><td>22.5</td></tr><tr><td>52 (XL)</td><td>112</td><td>47</td><td>76</td><td>23</td></tr><tr><td>54 (XXL)</td><td>116</td><td>48</td><td>78</td><td>23.5</td></tr></tbody></table>
+    {%- endif -%}
+    <p class="ss-size-chart__note">EU sizing. Measurements in cm, garment laid flat.</p>
+  </div>
+</details>

@@ -2439,3 +2439,115 @@ html body .product__info-container .ss-fit__value {
 html body .product__info-container > .ss-fit + div:has(> product-form) {
   margin-top: 0;
 }
+
+/* 42. SIZE CHART (replaces the fit note) -------------------------------------
+   moderndayreligion.ws's size chart (snippets/ss-size-chart.liquid): right
+   under the options, a quiet "SIZE CHART  +" line -- small grey type, the
+   plus at the right -- that opens to the EU table in cm and closes again
+   (the + turns to a −). No rule lines; header row grey, sizes left,
+   numbers centred, MDR's note under it. */
+html body .product__info-container > .ss-size-chart {
+  margin-top: 8px;
+}
+
+html body .ss-size-chart {
+  border: 0;
+}
+
+html body .ss-size-chart__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--ss-font);
+  font-size: var(--ss-text-2xs);
+  letter-spacing: var(--ss-track);
+  line-height: 1;
+  color: var(--ss-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html body .ss-size-chart__trigger::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) {
+  html body .ss-size-chart__trigger:hover {
+    color: var(--ss-text);
+  }
+}
+
+/* + / − drawn in CSS, the stroke of the type */
+html body .ss-size-chart__icon {
+  position: relative;
+  width: 8px;
+  height: 8px;
+}
+
+html body .ss-size-chart__icon::before,
+html body .ss-size-chart__icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+html body .ss-size-chart__icon::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+}
+
+html body .ss-size-chart__icon::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+}
+
+html body .ss-size-chart[open] .ss-size-chart__icon::after {
+  display: none;
+}
+
+html body .ss-size-chart__content {
+  padding-top: 8px;
+}
+
+html body .ss-size-chart__content table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-family: var(--ss-font);
+  font-size: var(--ss-text-2xs);
+  letter-spacing: var(--ss-track);
+}
+
+html body .ss-size-chart__content :is(th, td) {
+  padding: 5px 3px;
+  border: 0;
+  font-weight: 400;
+  text-align: center;
+  color: var(--ss-text);
+}
+
+html body .ss-size-chart__content :is(th, td):first-child {
+  text-align: left;
+}
+
+html body .ss-size-chart__content thead th {
+  color: var(--ss-secondary);
+}
+
+html body .ss-size-chart__note {
+  margin: 6px 0 0;
+  font-family: var(--ss-font);
+  font-size: var(--ss-text-2xs);
+  letter-spacing: var(--ss-track);
+  color: var(--ss-muted);
+}
