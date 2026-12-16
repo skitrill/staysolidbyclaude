@@ -2070,3 +2070,163 @@ html body .slideshow.banner {
 html body .ss-nav {
   border-color: transparent !important;
 }
+
+/* 35. PRODUCT PAGE: COMPACT --------------------------------------------------
+   Modern Day Religion's density on every product page: as much of the
+   product as possible in one phone screen. Image size, type sizes and
+   weights, page width and the look stay; only control heights and the
+   space between things shrink.
+     header -> image        12px less above the logo, 10px less below the time
+     image -> 01 / 05       4px, the control 24px tall (taps 30px wide)
+     -> title -> price      8px, then 3px
+     -> SIZE / COLOR        12px; 10px between groups; label 4px above
+     selectors              30px tall; colours in one row while they fit
+     QUANTITY               no label; [ − 1 + ] sits left of ADD TO BAG,
+                            both 40px tall (moved in sections/main-product)
+     description, credit    10px apart; the store credit a slim 28px strip
+     footer                 half the air above and below
+   Touch targets stay at least 30px. */
+html body:has(.product__info-container) .section-header .header-wrapper {
+  padding-top: calc(var(--ss-nav-clearance) + 18px) !important;
+}
+
+html body:has(.product__info-container) :is(#shopdatetime, .ss-meta) {
+  margin-top: 10px !important;
+}
+
+html body:has(.product__info-container) main .product {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+html body:has(.product__info-container) main > .shopify-section:first-child > .section,
+html body:has(.product__info-container) main > section:first-child > .page-width {
+  padding-top: 8px !important;
+  padding-bottom: 0 !important;
+}
+
+/* gallery position */
+html body .product .slider-buttons {
+  height: 24px;
+  margin-top: 4px;
+}
+
+html body .product .slider-button {
+  height: 24px;
+}
+
+/* title, price */
+html body .product__info-container > .product__title {
+  margin-top: 8px;
+}
+
+html body .product__info-container > [id^="price-"] {
+  margin-top: 3px;
+}
+
+/* options */
+html body .product__info-container > :is(variant-radios, variant-selects) {
+  margin-top: 12px;
+}
+
+html body variant-radios {
+  gap: 10px;
+}
+
+html body :is(.product-form__input .form__label, .product-form__quantity .quantity__label) {
+  margin-bottom: 4px;
+}
+
+html body .product__info-container .ss-options input[type="radio"] + label {
+  height: 30px;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+/* colours (and any other wrapped list): one row while they fit, wrapping
+   only when they can't */
+html body .product__info-container .ss-options--grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-1h);
+}
+
+html body .product__info-container .ss-options--grid input[type="radio"] + label {
+  flex: 1 1 0;
+  width: auto;
+  min-width: max-content;
+}
+
+/* description, then the buy area */
+html body .product__info-container > .product__description,
+html body .product__info-container > div:has(> product-form) {
+  margin-top: 10px;
+}
+
+/* store credit: a slim horizontal strip */
+html body .product__info-container .koin-promotion-widget-wrapper {
+  margin: 0 0 6px;
+}
+
+html body .product__info-container .koin-promotion-widget {
+  min-height: 28px;
+  padding: 4px 10px;
+  gap: 8px;
+}
+
+html body .product__info-container .koin-promotion-widget .koin-icon-image {
+  width: 14px;
+  min-width: 14px;
+}
+
+html body .product__info-container :is(.koin-promotion-widget__description, .koin-promotion-widget__description *) {
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* [ − 1 + ] | ADD TO BAG — one row, one height */
+html body .product__info-container .product-form__buttons.ss-buy-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  max-width: none;
+}
+
+html body .product__info-container .ss-buy-row > .ss-buy-qty {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+html body .product__info-container .ss-buy-qty .quantity__label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+html body .product__info-container .ss-buy-qty quantity-input.quantity {
+  width: 102px;
+  height: 40px;
+}
+
+html body .product__info-container .ss-buy-row .product-form__submit {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+}
+
+/* footer: less air around it */
+html body:has(.product__info-container) footer {
+  padding-top: 0 !important;
+}
+
+html body:has(.product__info-container) .footer__content-bottom {
+  padding-top: 18px !important;
+  padding-bottom: 12px !important;
+}
