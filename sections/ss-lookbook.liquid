@@ -1,0 +1,597 @@
+{%- comment -%}
+  STAYSOLID lookboard -- Modern Day Religion's lookbook (sections/ss-lookbook
+  there), on STAYSOLID's paper: a tight grid of small square tiles centred in
+  the page; tap one and it opens larger, swipe up/down (or wheel / arrow keys)
+  to step through, tap outside or Esc to close. Drop images into the "Image" blocks in the theme editor; with no
+  blocks it falls back to tiling the store's product imagery so the layout is
+  always visible.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  case s.image_ratio
+    when 'portrait'
+      assign ratio = '4 / 5'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    else
+      assign ratio = '1 / 1'
+  endcase
+
+  assign image_blocks = section.blocks | where: 'type', 'image'
+  assign has_images = false
+  for b in image_blocks
+    if b.settings.image != blank
+      assign has_images = true
+      break
+    endif
+  endfor
+-%}
+
+<section
+  id="ss-lookbook-{{ section.id }}"
+  class="ss-lookbook ss-lookbook--hover-{{ s.hover_effect }}{% if s.center_vertically %} ss-lookbook--center{% endif %}"
+  style="
+    --ss-lb-cols: {{ s.desktop_columns }};
+    --ss-lb-cols-m: {{ s.mobile_columns }};
+    --ss-lb-gap: {{ s.gap }}px;
+    --ss-lb-maxw: {{ s.grid_max_width }}px;
+    --ss-lb-ratio: {{ ratio }};
+    --ss-lb-bg: {% if s.background_color != blank %}{{ s.background_color }}{% else %}#000000{% endif %};
+  "
+>
+  {%- if s.heading != blank -%}
+    <h1 class="ss-lookbook__heading">{{ s.heading }}</h1>
+  {%- endif -%}
+
+  <div class="ss-lookbook__grid">
+    {%- if has_images -%}
+      {%- assign i = 0 -%}
+      {%- for b in image_blocks -%}
+        {%- if b.settings.image == blank -%}{%- continue -%}{%- endif -%}
+        {%- capture tile -%}
+          {{
+            b.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '200, 300, 400, 600, 800, 1000, 1400',
+              sizes: '(max-width: 749px) 46vw, 320px',
+              class: 'ss-lookbook__img'
+          }}
+        {%- endcapture -%}
+        <div
+          class="ss-lookbook__item"
+          style="--i: {{ i }}"
+          data-full="{{ b.settings.image | image_url: width: 1600 }}"
+          {{ b.shopify_attributes }}
+        >
+          {%- if b.settings.link != blank -%}
+            <a class="ss-lookbook__link" href="{{ b.settings.link }}">{{ tile }}</a>
+          {%- else -%}
+            {{ tile }}
+          {%- endif -%}
+        </div>
+        {%- assign i = i | plus: 1 -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign max_tiles = 64 -%}
+      {%- assign shown = 0 -%}
+      {%- for pass in (1..40) -%}
+        {%- assign media_index = pass | minus: 1 | modulo: 4 -%}
+        {%- for product in collections.all.products -%}
+          {%- if shown >= max_tiles -%}{%- break -%}{%- endif -%}
+          {%- assign media = product.media[media_index] -%}
+          {%- if media == blank -%}{%- assign media = product.featured_media -%}{%- endif -%}
+          {%- if media == blank or media.preview_image == blank -%}{%- continue -%}{%- endif -%}
+          <div
+            class="ss-lookbook__item"
+            style="--i: {{ shown }}"
+            data-full="{{ media.preview_image | image_url: width: 1400 }}"
+          >
+            {{
+              media.preview_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '120, 160, 220, 300, 400, 600, 800',
+                sizes: '(max-width: 749px) 13vw, 90px',
+                class: 'ss-lookbook__img'
+            }}
+          </div>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var SECTION_ID = {{ section.id | json }};
+
+    function build(root) {
+      if (!root || root.__ssLbViewer) return;
+      root.__ssLbViewer = true;
+
+      var tiles = Array.prototype.slice.call(root.querySelectorAll('.ss-lookbook__item'));
+      if (!tiles.length) return;
+      var grid = root.querySelector('.ss-lookbook__grid');
+
+      var items = tiles.map(function (t) {
+        var img = t.querySelector('img');
+        return {
+          tile: t,
+          full: t.getAttribute('data-full') || (img && (img.currentSrc || img.src)) || '',
+          alt: (img && img.alt) || ''
+        };
+      });
+
+      var viewer = document.querySelector('.ss-lb-viewer');
+      if (!viewer) {
+        viewer = document.createElement('div');
+        viewer.className = 'ss-lb-viewer';
+        viewer.hidden = true;
+        viewer.innerHTML =
+          '<div class="ss-lb-viewer__backdrop"></div>' +
+          '<figure class="ss-lb-viewer__figure"><img class="ss-lb-viewer__img" alt=""></figure>';
+        document.body.appendChild(viewer);
+      }
+      var figure = viewer.querySelector('.ss-lb-viewer__figure');
+      var vImg = viewer.querySelector('.ss-lb-viewer__img');
+      var backdrop = viewer.querySelector('.ss-lb-viewer__backdrop');
+
+      var idx = -1;
+      var isOpen = false;
+
+      /* ~50% of the whole grid layout + 15%, clamped to the viewport, centred. */
+      function sizeFigure() {
+        var r = grid.getBoundingClientRect();
+        var base = Math.min(r.width, r.height) * 0.575;
+        var cap = Math.min(window.innerWidth, window.innerHeight) * 0.9;
+        var size = Math.max(276, Math.min(base, cap));
+        figure.style.width = size + 'px';
+        figure.style.height = size + 'px';
+      }
+
+      function mark(i) {
+        items.forEach(function (it, k) {
+          it.tile.classList.toggle('is-selected', k === i);
+        });
+      }
+
+      function show(i, dir) {
+        i = (i + items.length) % items.length;
+        idx = i;
+        mark(i);
+        vImg.classList.remove('ss-lb-in-up', 'ss-lb-in-down');
+        void vImg.offsetWidth;
+        vImg.src = items[i].full;
+        vImg.alt = items[i].alt;
+        if (dir === 1) vImg.classList.add('ss-lb-in-up');
+        else if (dir === -1) vImg.classList.add('ss-lb-in-down');
+        /* warm the neighbours so the next swipe shows a decoded image
+           instead of sliding in an empty frame while it downloads */
+        [i + 1, i - 1].forEach(function (n) {
+          var it = items[(n + items.length) % items.length];
+          if (it && !it.warm) { it.warm = true; new Image().src = it.full; }
+        });
+      }
+
+      function openAt(i) {
+        sizeFigure();
+        viewer.hidden = false;
+        void viewer.offsetWidth; // commit the un-hidden, closed state so the open transition runs
+        document.documentElement.classList.add('ss-lb-lock');
+        requestAnimationFrame(function () { viewer.classList.add('is-open'); });
+        isOpen = true;
+        show(i, 0);
+      }
+
+      function close() {
+        isOpen = false;
+        viewer.classList.remove('is-open');
+        document.documentElement.classList.remove('ss-lb-lock');
+        items.forEach(function (it) { it.tile.classList.remove('is-selected'); });
+        setTimeout(function () { if (!isOpen) viewer.hidden = true; }, 180);
+      }
+
+      function next() { show(idx + 1, 1); }
+      function prev() { show(idx - 1, -1); }
+
+      tiles.forEach(function (t, i) {
+        /* start the full-size download on finger down, not on release */
+        t.addEventListener('pointerdown', function () {
+          if (!items[i].warm) { items[i].warm = true; new Image().src = items[i].full; }
+        }, { passive: true });
+        t.addEventListener('click', function (e) {
+          e.preventDefault();
+          openAt(i);
+        });
+      });
+
+      viewer.addEventListener('click', function (e) {
+        if (e.target === viewer || e.target === backdrop) close();
+      });
+
+      /* desktop: vertical wheel steps through images */
+      var wheelLock = false;
+      viewer.addEventListener('wheel', function (e) {
+        if (!isOpen) return;
+        e.preventDefault();
+        if (wheelLock || Math.abs(e.deltaY) < 6) return;
+        wheelLock = true;
+        (e.deltaY > 0 ? next : prev)();
+        setTimeout(function () { wheelLock = false; }, 240);
+      }, { passive: false });
+
+      document.addEventListener('keydown', function (e) {
+        if (!isOpen) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); next(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+      });
+
+      /* touch: vertical swipe only (up = next, down = prev).
+         The frame stays put -- we only read the gesture on touchend. */
+      var sy = 0, sx = 0, dragging = false;
+      viewer.addEventListener('touchstart', function (e) {
+        if (!isOpen) return;
+        var t = e.touches[0];
+        sy = t.clientY; sx = t.clientX; dragging = true;
+      }, { passive: true });
+      viewer.addEventListener('touchend', function (e) {
+        if (!dragging) return;
+        dragging = false;
+        var t = (e.changedTouches && e.changedTouches[0]) || null;
+        if (!t) return;
+        var dy = t.clientY - sy;
+        var dx = t.clientX - sx;
+        if (Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(dx)) {
+          (dy < 0 ? next : prev)();
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function () { if (isOpen) sizeFigure(); }, { passive: true });
+    }
+
+    function boot() { build(document.getElementById('ss-lookbook-' + SECTION_ID)); }
+
+    if (document.readyState !== 'loading') boot();
+    else document.addEventListener('DOMContentLoaded', boot);
+
+    document.addEventListener('shopify:section:load', function (e) {
+      var r = (e.target && e.target.querySelector('#ss-lookbook-' + SECTION_ID)) ||
+        document.getElementById('ss-lookbook-' + SECTION_ID);
+      if (r) { r.__ssLbViewer = false; build(r); }
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .ss-lookbook {
+    background: var(--ss-lb-bg, var(--ss-bg));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Compact pass: block (top/bottom) padding tightened from
+       clamp(16px, 5vw, 56px) -- at typical mobile widths that was ~19px,
+       modest on its own, but combined with center_vertically's own
+       min-height: 100svh (this page's own template setting, now turned
+       off -- see .ss-lookbook--center below) the grid was floating in
+       roughly 200px of empty space above AND below it, on top of this
+       padding. Inline (left/right) padding is untouched -- the request
+       was about top/bottom space specifically. */
+    padding: clamp(10px, 2.5vw, 24px) clamp(10px, 4vw, 40px);
+  }
+
+  .ss-lookbook--center {
+    min-height: calc(100svh - var(--header-height, 60px));
+    justify-content: center;
+  }
+
+  /* Match the rest of the site (Anonymous Pro, e.g. the footer "© 2026" line):
+     same size, same tracking -- no wide letter-spacing. */
+  .ss-lookbook__heading {
+    margin: 0 0 clamp(10px, 2.4vw, 20px);
+    font-family: var(--ss-font);
+    font-size: var(--ss-text-xs);
+    font-weight: 400;
+    letter-spacing: var(--ss-track);
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ss-muted);
+  }
+
+  .ss-lookbook__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ss-lb-cols-m, 2), 1fr);
+    gap: var(--ss-lb-gap, 4px);
+    width: min(var(--ss-lb-maxw, 880px), 100%);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 750px) {
+    .ss-lookbook__grid {
+      grid-template-columns: repeat(var(--ss-lb-cols, 3), 1fr);
+    }
+  }
+
+  .ss-lookbook__item,
+  .ss-lookbook__link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ss-lookbook__item {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* slim brown ring on the tapped tile, just before it pops open */
+  .ss-lookbook__item.is-selected {
+    outline: 1px solid var(--ss-orange);
+    outline-offset: 1px;
+    z-index: 2;
+  }
+
+  .ss-lookbook__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--ss-lb-ratio, 1 / 1);
+    object-fit: cover;
+    background: var(--ss-stone, #ecebe6);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.3s ease, opacity 0.3s ease;
+  }
+
+  .ss-lookbook--hover-zoom .ss-lookbook__item:hover img {
+    transform: scale(1.045);
+  }
+
+  .ss-lookbook--hover-reveal .ss-lookbook__item img {
+    filter: grayscale(1) contrast(1.04);
+  }
+
+  .ss-lookbook--hover-reveal .ss-lookbook__item:hover img {
+    filter: grayscale(0) contrast(1);
+  }
+
+  @media (hover: none) {
+    .ss-lookbook--hover-reveal .ss-lookbook__item img {
+      filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ss-lookbook__item {
+      animation: ss-lookbook-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(min(var(--i, 0), 16) * 10ms);
+    }
+  }
+
+  @keyframes ss-lookbook-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ==== Expanded viewer (tap a tile -> pops to ~50% of the grid) ========== */
+  :root.ss-lb-lock {
+    overflow: hidden;
+  }
+
+  .ss-lb-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2147482000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vmin;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ss-lb-viewer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* display:flex above outranks the browser's own [hidden] rule, which left
+     a closed viewer as an invisible full-screen fixed layer over the page */
+  .ss-lb-viewer[hidden] {
+    display: none;
+  }
+
+  .ss-lb-viewer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(250, 249, 246, 0.92);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  .ss-lb-viewer__figure {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    max-width: 94vw;
+    max-height: 92vh;
+    background: var(--ss-stone, #ecebe6);
+    border: 0;
+    box-shadow: 0 18px 50px rgba(20, 20, 20, 0.18);
+    overflow: hidden;
+    transform: scale(0.88);
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ss-lb-viewer.is-open .ss-lb-viewer__figure {
+    transform: scale(1);
+  }
+
+  .ss-lb-viewer__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--ss-stone, #ecebe6);
+  }
+
+  .ss-lb-in-up {
+    animation: ss-lb-slide-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .ss-lb-in-down {
+    animation: ss-lb-slide-down 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes ss-lb-slide-up {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ss-lb-slide-down {
+    from { opacity: 0; transform: translateY(-26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ss-lb-viewer,
+    .ss-lb-viewer__figure {
+      transition: none;
+    }
+    .ss-lb-in-up,
+    .ss-lb-in-down {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lookboard grid",
+  "tag": "section",
+  "class": "ss-lookbook-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Lookboard",
+      "info": "Leave blank to hide."
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Columns (mobile)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "grid_max_width",
+      "label": "Grid max width",
+      "min": 320,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Landscape" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "center_vertically",
+      "label": "Centre in viewport",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "hover_effect",
+      "label": "Hover effect",
+      "options": [
+        { "value": "zoom", "label": "Zoom" },
+        { "value": "reveal", "label": "Greyscale to colour" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "zoom"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#faf9f6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 40,
+  "presets": [
+    {
+      "name": "Lookboard grid",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}
