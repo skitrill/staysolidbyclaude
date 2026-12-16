@@ -2230,3 +2230,13 @@ html body:has(.product__info-container) .footer__content-bottom {
   padding-top: 18px !important;
   padding-bottom: 12px !important;
 }
+
+/* 36. NAVIGATION: SHORTER ON DESKTOP -----------------------------------------
+   From 750px wide the bar is 40% shorter than the page column it matched
+   (§33): 60% of it, at most 480px (was 800px). Phones keep the full width.
+   The titles still spread end to end. */
+@media screen and (min-width: 750px) {
+  :root {
+    --ss-nav-w: min(calc((100vw - 2 * var(--ss-nav-inset)) * 0.6), 480px);
+  }
+}
