@@ -2853,3 +2853,189 @@ html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
 html body .ss-options input[type="radio"]:checked + label {
   border-color: var(--ss-line) !important;
 }
+
+/* 49. OFF-WHITE STORE ---------------------------------------------------------
+   The whole site on #faf9f6 (warm paper white) with near-black ink -- the
+   colour sections above were written for graphite; this flips them.
+   Contrast on #faf9f6: text #141414 ~17:1, prices #2a2a28 ~14:1,
+   labels/description #55544f ~7:1, metadata #73726d ~4.6:1 (all AA).
+   - buttons (ADD TO BAG, CHECK OUT, CHOOSE OPTIONS, steppers): solid black,
+     off-white type -- the strongest thing on the page; hover keeps orange.
+   - selectors: unselected sit on a pale stone fill with ink type; the
+     selected one is solid black with off-white type.
+   - nav: the same flat suspended layer, now a pale paper tint with an 8px
+     blur and ink words (no more flipping words light/dark underneath).
+   - SOLD OUT badge on cards: dark, so it reads on any photo.
+   - browser chrome: theme-color, color-scheme and the first paint are
+     #faf9f6 (layout/theme.liquid), so the status bar and overscroll match. */
+html:root,
+html.ss-bag-deep {
+  --ss-bg: #faf9f6;
+  --ss-surface: #f3f2ee;
+  --ss-surface-raised: #edece7;
+  --ss-stage: radial-gradient(58% 52% at 50% 50%, rgba(0, 0, 0, 0.035), rgba(0, 0, 0, 0) 100%);
+
+  --ss-white: #faf9f6;
+  --ss-text: #141414;
+  --ss-ink-price: #2a2a28;
+  --ss-ink-nav: rgba(20, 20, 20, 0.82);
+  --ss-secondary: #55544f;
+  --ss-muted: #73726d;
+  --ss-line: rgba(20, 20, 20, 0.12);
+  --ss-line-strong: rgba(20, 20, 20, 0.2);
+  --ss-hover-wash: rgba(20, 20, 20, 0.04);
+  --ss-press: rgba(20, 20, 20, 0.08);
+  --ss-primary: #141414;
+  --ss-on-primary: #faf9f6;
+  --ss-black-edge: transparent;
+  --ss-stone: #ecebe6;
+
+  --ss-glass-tint: rgba(20, 20, 20, 0.02);
+  --ss-glass-edge: rgba(20, 20, 20, 0.07);
+  --ss-glass-light: rgba(255, 255, 255, 0.5);
+
+  /* the base theme's own colours (layout/theme.liquid) follow */
+  --color-base-text: 20, 20, 20;
+  --color-base-background-1: 250, 249, 246;
+  --color-base-solid-button-labels: 250, 249, 246;
+  --color-base-outline-button-labels: 20, 20, 20;
+  --color-base-accent-1: 20, 20, 20;
+  --color-base-accent-2: 20, 20, 20;
+  --gradient-base-background-1: #faf9f6;
+  --gradient-base-accent-1: #141414;
+  --gradient-base-accent-2: #141414;
+  --color-foreground: 20, 20, 20;
+  --color-background: 250, 249, 246;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #faf9f6 !important;
+  color: var(--ss-text);
+}
+
+/* nav: pale paper layer, ink words */
+html body .ss-nav::before {
+  background-color: rgba(250, 249, 246, 0.74) !important;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body .ss-nav::before {
+    background-color: rgba(250, 249, 246, 0.95) !important;
+  }
+}
+
+html body .ss-nav :is(.ss-nav__item, .ss-return),
+html body .ss-nav :is(.ss-nav__item, .ss-return).is-on-light {
+  color: var(--ss-ink-nav) !important;
+  text-shadow: none !important;
+}
+
+html body .ss-nav .ss-nav__item[aria-current="page"] {
+  color: var(--ss-text) !important;
+}
+
+/* buttons: black, off-white type */
+html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__button, .product-form__submit, .shopify-payment-button__button--unbranded),
+html body .button--secondary,
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
+  background-color: #141414 !important;
+  color: #faf9f6 !important;
+}
+
+html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-disabled="true"]) {
+  background-color: var(--ss-stone) !important;
+  color: var(--ss-muted) !important;
+}
+
+@media (hover: hover) {
+  html body :is(.button:not(.button--tertiary):not(.link), .product-form__submit, .cart__checkout-button):not([disabled]):not(:disabled):hover {
+    background-color: var(--ss-orange) !important;
+    color: var(--ss-on-orange) !important;
+  }
+}
+
+/* steppers: black like the buttons */
+html body quantity-input.quantity,
+html body quantity-input.quantity :is(.quantity__button, .quantity__input) {
+  background-color: #141414 !important;
+  color: #faf9f6 !important;
+}
+
+html body quantity-input.quantity .quantity__button svg {
+  color: #faf9f6;
+  fill: currentColor;
+}
+
+html body quantity-input.quantity .quantity__button.disabled {
+  color: rgba(250, 249, 246, 0.4) !important;
+}
+
+/* selectors: stone, selected black */
+html body .ss-options input[type="radio"] + label {
+  background-color: var(--ss-stone) !important;
+  color: var(--ss-text) !important;
+  border-color: transparent !important;
+}
+
+html body .ss-options input[type="radio"]:checked + label {
+  background-color: #141414 !important;
+  color: #faf9f6 !important;
+  border-color: transparent !important;
+}
+
+html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label {
+  background-color: var(--ss-stone) !important;
+  color: #a3a29d !important;
+}
+
+html body .ss-options input[type="radio"].disabled:checked + label {
+  background-color: #8f8e89 !important;
+  color: #faf9f6 !important;
+}
+
+@media (hover: hover) {
+  html body .ss-options input[type="radio"]:not(:checked) + label:hover {
+    background-color: #e3e2dc !important;
+  }
+}
+
+/* SOLD OUT on cards */
+html body .card__badge .badge {
+  border-color: transparent !important;
+  background-color: rgba(20, 20, 20, 0.85) !important;
+  color: #faf9f6 !important;
+}
+
+/* size chart label: a purple that holds up on paper */
+html body .ss-size-chart__trigger,
+html body .ss-size-chart__trigger:hover {
+  color: #8f1fff;
+}
+
+/* form fields */
+html body :is(input:not([type="radio"]):not([type="checkbox"]):not(.quantity__input), textarea, select) {
+  background-color: transparent;
+  color: var(--ss-text);
+}
+
+/* SOLD OUT (disabled buy button): pale stone, muted type -- the selector
+   above is weighted to beat the black-button rule */
+html body .button.product-form__submit:not(.link):not(.button--tertiary):is([disabled], :disabled, [aria-disabled="true"]),
+html body .button:not(.link):not(.button--tertiary):is([disabled], :disabled, [aria-disabled="true"]) {
+  background-color: var(--ss-stone) !important;
+  color: var(--ss-muted) !important;
+}
+
+/* the orange "SOLD OUT" by the price: a deeper amber of the logo orange so
+   it reads on paper (~4:1) */
+html body .price .badge.price__badge-sold-out,
+html body .price__badge-sold-out {
+  color: #a86a00 !important;
+}
+
+/* crossed-out (unavailable) options: a step darker so they're still legible */
+html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label {
+  color: #8a8984 !important;
+}
