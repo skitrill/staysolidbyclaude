@@ -2315,3 +2315,25 @@ html body .ss-nav::before {
     background-color: rgba(18, 18, 18, 0.92);
   }
 }
+
+/* 39. NOTHING SOLID PINNED AT THE TOP ---------------------------------------
+   Two more things iOS Safari used to paint the status bar solid -- and the
+   source of the white on overscroll:
+   - .bgimg / .pagebgimg: a full-screen fixed background layer left over
+     from the old theme, painted off-white (#f4f3ef). The page's own
+     graphite hides it until iOS pulls the page past an end; then it showed
+     as white. The canvas is graphite already, so it goes.
+   - the logo section (header group) was sticky at the very top with a
+     solid graphite background. It now scrolls with the page and has no
+     background of its own (the graphite behind it is the page itself). */
+html body :is(.bgimg, .pagebgimg) {
+  display: none !important;
+}
+
+html body .shopify-section-group-header-group,
+html body .section-header {
+  position: relative !important;
+  top: auto !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
