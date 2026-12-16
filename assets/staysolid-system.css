@@ -2723,3 +2723,90 @@ html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button)::after {
     background-color: #0b0b0b !important;
   }
 }
+
+/* 46. BLACK BUTTONS AND SELECTORS EVERYWHERE; A BARE BAG ---------------------
+   - every button on the site (ADD TO BAG, CHECK OUT, CHOOSE OPTIONS,
+     secondary buttons, quantity steppers) and every option selector is
+     solid black with light type and a hairline edge -- the bag page's
+     buttons, now site-wide. Hover/tap keeps the orange; SOLD OUT stays dim.
+   - the selected size/colour: still black, told apart by a bright edge
+     and full-strength type (the rest have the hairline and softer type).
+   - bag page: no BAG title, no ITEM / TOTAL headings; CONTINUE SHOPPING
+     centred. */
+:root {
+  --ss-black-edge: rgba(250, 249, 246, 0.22);
+}
+
+html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__button, .product-form__submit, .shopify-payment-button__button--unbranded),
+html body .button--secondary {
+  border: 0.5px solid var(--ss-black-edge) !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  color: var(--ss-text) !important;
+  box-shadow: none !important;
+}
+
+html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-disabled="true"]) {
+  color: var(--ss-muted) !important;
+}
+
+@media (hover: hover) {
+  html body :is(.button:not(.button--tertiary):not(.link), .product-form__submit):not([disabled]):not(:disabled):hover {
+    border-color: var(--ss-orange) !important;
+    background-color: var(--ss-orange) !important;
+    color: var(--ss-on-orange) !important;
+  }
+}
+
+html body :is(.button:not(.button--tertiary):not(.link), .product-form__submit):not([disabled]):not(:disabled):active {
+  border-color: var(--ss-orange) !important;
+  background-color: var(--ss-orange) !important;
+  color: var(--ss-on-orange) !important;
+}
+
+html body quantity-input.quantity,
+html body quantity-input.quantity :is(.quantity__button, .quantity__input) {
+  background-color: #000 !important;
+  color: var(--ss-text) !important;
+}
+
+html body .ss-options input[type="radio"] + label {
+  border: 0.5px solid var(--ss-black-edge) !important;
+  background-color: #000 !important;
+  color: var(--ss-secondary) !important;
+}
+
+html body .ss-options input[type="radio"]:checked + label {
+  border-color: rgba(250, 249, 246, 0.7) !important;
+  background-color: #000 !important;
+  color: var(--ss-text) !important;
+}
+
+html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label,
+html body .ss-options input[type="radio"].disabled:checked + label {
+  background-color: #000 !important;
+  color: var(--ss-muted) !important;
+}
+
+html body .ss-options input[type="radio"].disabled:checked + label {
+  border-color: rgba(250, 249, 246, 0.4) !important;
+}
+
+/* the bare bag */
+html[data-ss-cart-page] .title-wrapper-with-link > .title,
+html[data-ss-cart-page] .cart-items thead {
+  display: none !important;
+}
+
+html[data-ss-cart-page] .title-wrapper-with-link {
+  justify-content: center !important;
+}
+
+html[data-ss-cart-page] .title-wrapper-with-link > a {
+  margin-inline: auto !important;
+}
+
+/* with the headings gone, the first item's rule is the top of the list */
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
+  border-top: 1px solid var(--ss-line) !important;
+}
