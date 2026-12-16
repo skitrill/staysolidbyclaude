@@ -2551,3 +2551,14 @@ html body .ss-size-chart__note {
   letter-spacing: var(--ss-track);
   color: var(--ss-muted);
 }
+
+/* 43. PRODUCT NAMES IN MEDIUM -----------------------------------------------
+   Product names stand up from the page: weight 500, the nav words' own
+   weight (never heavier) -- product cards (home, collections, search),
+   the product page title, and the bag (cart page, drawer, added-to-bag
+   popup). Size, tracking and caps are unchanged. */
+html body :is(.card__heading, .card__heading a, .card-information__text),
+html body .product__title :is(h1, h2, .h1),
+html body :is(.cart-item__name, .cart-notification-product__name) {
+  font-weight: 500 !important;
+}
