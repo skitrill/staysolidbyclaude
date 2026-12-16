@@ -3248,3 +3248,164 @@ html body .ss-index__panel :is(.card__information, .card-information, .card__hea
 html body .ss-index__panel .card-information :is(.price, .price__container) {
   justify-content: center !important;
 }
+
+/* 54. APP DENSITY, CLEAN POLICY TEXT, SNAPPY MOTION --------------------------
+   - the logo sits up closer to the nav (header padding: clearance + 10px,
+     every page), the date tucks under it, content starts right after;
+   - footer, bag totals, card rows and section gaps tightened so pages
+     scroll less -- the product imagery keeps its size;
+   - policy pages: no more justified text (it stretched the spaces between
+     words into gaps), no hyphenation; tighter lines and paragraph gaps; the
+     title and section heads sit close to their text;
+   - motion: shorter but more visible -- content rises 8px from transparent
+     in 180ms (strong ease-out), opened categories and image steps the same
+     speed; buttons and options press in (scale 0.97) for 90ms. */
+:root {
+  --ss-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --ss-fast: 90ms;
+  --ss-normal: 160ms;
+  --ss-page: 180ms;
+}
+
+/* header: logo up, date close */
+html body .section-header .header-wrapper,
+html body:has(.product__info-container) .section-header .header-wrapper {
+  padding-top: calc(var(--ss-nav-clearance) + 10px) !important;
+  padding-bottom: 0 !important;
+}
+
+html body :is(#shopdatetime, .ss-meta),
+html body:has(.product__info-container) :is(#shopdatetime, .ss-meta) {
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+/* footer */
+html body footer .footer__content-bottom,
+html body:has(.product__info-container) .footer__content-bottom {
+  padding-top: 22px !important;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html body footer .footer__copyright {
+  gap: 6px !important;
+}
+
+html body footer .policies {
+  gap: 1px !important;
+}
+
+/* bag */
+html body .cart__footer {
+  padding-top: 12px !important;
+}
+
+html body .cart__footer .tax-note {
+  margin: 3px 0 8px !important;
+}
+
+html body .title-wrapper-with-link {
+  margin-bottom: 8px !important;
+}
+
+/* grids */
+html body .product-grid {
+  row-gap: 14px !important;
+}
+
+html body .product-grid .card-wrapper > .card > .card__content .card__information {
+  padding-top: 6px !important;
+}
+
+/* policies and plain pages */
+html body .shopify-policy__container,
+html body main .page-width--narrow {
+  padding-top: 4px !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+}
+
+html body .shopify-policy__title {
+  margin: 0 0 8px !important;
+}
+
+html body .shopify-policy__title h1 {
+  margin: 0 !important;
+}
+
+html body :is(.shopify-policy__title h1, .shopify-policy__body h2, .shopify-policy__body h3, .shopify-policy__body p, .shopify-policy__body ul li, .rte p, .rte li) {
+  text-align: left !important;
+  -webkit-hyphens: none !important;
+  hyphens: none !important;
+  word-spacing: normal !important;
+  overflow-wrap: break-word;
+}
+
+html body :is(.shopify-policy__body, .rte) :is(p, ul, ol) {
+  margin-top: 0 !important;
+  margin-bottom: 7px !important;
+  line-height: 1.45 !important;
+}
+
+html body :is(.shopify-policy__body, .rte) :is(h2, h3, h4) {
+  margin: 10px 0 2px !important;
+}
+
+html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
+  padding-left: 0 !important;
+}
+
+/* motion */
+@keyframes ss-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.header__heading, #shopdatetime, main),
+  html body .fade-in {
+    animation: ss-enter var(--ss-page) var(--ss-ease) both !important;
+  }
+
+  html body #shopdatetime {
+    animation-delay: 25ms !important;
+  }
+
+  html body main {
+    animation-delay: 50ms !important;
+  }
+
+  html body .ss-index__panel:not([hidden]) {
+    animation: ss-enter var(--ss-page) var(--ss-ease) both !important;
+  }
+
+  html body :is(.button, .product-form__submit, .quantity__button, .ss-options label, .ss-index__row, .ss-lookbook__item, .cart__checkout-button) {
+    transition: transform var(--ss-fast) var(--ss-ease), background-color var(--ss-fast) var(--ss-ease), color var(--ss-fast) var(--ss-ease) !important;
+  }
+
+  html body :is(.button, .product-form__submit, .quantity__button, .ss-options label, .ss-lookbook__item, .cart__checkout-button):active {
+    transform: scale(0.97);
+  }
+}
+
+/* product page, phones: the picture frame is a little shorter (260px, was
+   305px); the photo is fitted inside it, so nothing is cropped */
+@media screen and (max-width: 749px) {
+  html body .product__media-list .product__media {
+    padding-top: 260px !important;
+  }
+
+  html body .product__media-list .product__media img {
+    object-fit: contain !important;
+  }
+
+  html body .product__info-container > .product__title {
+    margin-top: 4px !important;
+  }
+}
