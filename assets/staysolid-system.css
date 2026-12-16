@@ -2383,3 +2383,59 @@ html body .ss-nav__count {
 html body .ss-nav__item[aria-current="page"] .ss-nav__count {
   opacity: 1;
 }
+
+/* 41. SOFTER LIGHT, CENTRED TITLE, FIT NOTE ---------------------------------
+   - the light used for ADD TO BAG, CHECK OUT, selected sizes/colours and
+     strong outlines is toned down from #e9e8e3 to a soft stone (#bebdb8),
+     so it no longer glares on the graphite; text on it stays graphite;
+   - product page: title and price centred;
+   - the store credit strip (Koin app) is gone; in its place a slim fit
+     note -- FIT  TRUE TO SIZE -- same 28px strip, or a product's own
+     text from its custom.fit metafield (sections/main-product.liquid). */
+:root,
+html.ss-bag-deep {
+  --ss-primary: #bebdb8;
+}
+
+html body .product__info-container > .product__title,
+html body .product__info-container > .product__title :is(h1, .h1),
+html body .product__info-container > [id^="price-"] {
+  text-align: center !important;
+}
+
+html body .product__info-container > [id^="price-"] .price {
+  justify-content: center;
+}
+
+html body .koin-promotion-widget-wrapper,
+html body .koin-promotion-widget {
+  display: none !important;
+}
+
+html body .product__info-container .ss-fit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  margin: 10px 0 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--ss-glass-edge);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--ss-font);
+  font-size: var(--ss-text-xs);
+  letter-spacing: var(--ss-track-tight);
+  line-height: 1.1;
+}
+
+html body .product__info-container .ss-fit__label {
+  color: var(--ss-muted);
+}
+
+html body .product__info-container .ss-fit__value {
+  color: var(--ss-text);
+}
+
+/* the buy row follows the note directly */
+html body .product__info-container > .ss-fit + div:has(> product-form) {
+  margin-top: 0;
+}

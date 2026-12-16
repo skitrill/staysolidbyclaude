@@ -311,6 +311,15 @@
             {%- when 'variant_picker' -%}
               {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
             {%- when 'buy_buttons' -%}
+              {%- comment -%}
+                Fit note, in the slim strip where the store credit used to sit
+                (staysolid-system.css §41). "TRUE TO SIZE" unless the product
+                has its own text in the metafield custom.fit.
+              {%- endcomment -%}
+              <p class="ss-fit">
+                <span class="ss-fit__label">fit</span>
+                <span class="ss-fit__value">{{ product.metafields.custom.fit.value | default: 'true to size' }}</span>
+              </p>
               {%- render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true -%}
             {%- when 'rating' -%}
               {%- if product.metafields.reviews.rating.value != blank -%}
