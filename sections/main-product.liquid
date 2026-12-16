@@ -435,6 +435,26 @@
               %}
           {%- endcase -%}
         {%- endfor -%}
+        {%- comment -%}
+          STAYSOLID compact product page: the quantity control sits in the
+          ADD TO BAG row (staysolid-system.css §35). It moves as a whole
+          (#Quantity-Form-…) and stays inside <product-info>, so the
+          variant scripts (product-info.js) still find it; the input
+          belongs to the product form through its form="" attribute.
+          Runs while the page is parsed, so nothing moves on screen.
+        {%- endcomment -%}
+        <script>
+          (function () {
+            var info = document.currentScript.closest('product-info');
+            if (!info) return;
+            var qty = info.querySelector('#Quantity-Form-{{ section.id }}');
+            var row = info.querySelector('.product-form__buttons');
+            if (!qty || !row) return;
+            qty.classList.add('ss-buy-qty');
+            row.classList.add('ss-buy-row');
+            row.insertBefore(qty, row.firstChild);
+          })();
+        </script>
         <a href="{{ product.url }}" class="link product__view-details animate-arrow">
           {{ 'products.product.view_full_details' | t }}
           {% render 'icon-arrow' %}
