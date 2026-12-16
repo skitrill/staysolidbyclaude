@@ -2889,7 +2889,7 @@ html.ss-bag-deep {
   --ss-hover-wash: rgba(255, 255, 255, 0.04);
   --ss-press: rgba(255, 255, 255, 0.08);
   --ss-primary: #262624;
-  --ss-on-primary: #e6e5e0;
+  --ss-on-primary: #f2f1ec;
   --ss-black-edge: transparent;
   --ss-stone: #1c1c1b;
 
@@ -2944,7 +2944,7 @@ html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__but
 html body .button--secondary,
 html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
   background-color: #262624 !important;
-  color: #e6e5e0 !important;
+  color: #f2f1ec !important;
 }
 
 html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-disabled="true"]) {
@@ -2963,11 +2963,11 @@ html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-di
 html body quantity-input.quantity,
 html body quantity-input.quantity :is(.quantity__button, .quantity__input) {
   background-color: #262624 !important;
-  color: #e6e5e0 !important;
+  color: #f2f1ec !important;
 }
 
 html body quantity-input.quantity .quantity__button svg {
-  color: #e6e5e0;
+  color: #f2f1ec;
   fill: currentColor;
 }
 
@@ -2984,7 +2984,7 @@ html body .ss-options input[type="radio"] + label {
 
 html body .ss-options input[type="radio"]:checked + label {
   background-color: #262624 !important;
-  color: #e6e5e0 !important;
+  color: #f2f1ec !important;
   border-color: transparent !important;
 }
 
@@ -3156,18 +3156,18 @@ html body iframe {
      flash, no focus ring for touch; keyboard focus still gets a ring). */
 html:root,
 html.ss-bag-deep {
-  --ss-text: #a8a7a2;
-  --ss-ink-price: #a8a7a2;
-  --ss-ink-nav: #a8a7a2;
-  --ss-secondary: #a8a7a2;
-  --ss-ink-product: #a8a7a2;
-  --ss-ink-product-price: #a8a7a2;
-  --color-base-text: 168, 167, 162;
-  --color-foreground: 168, 167, 162;
+  --ss-text: #f2f1ec;
+  --ss-ink-price: #bcbbb6;
+  --ss-ink-nav: #f2f1ec;
+  --ss-secondary: #bcbbb6;
+  --ss-ink-product: #f2f1ec;
+  --ss-ink-product-price: #bcbbb6;
+  --color-base-text: 242, 241, 236;
+  --color-foreground: 242, 241, 236;
 }
 
 html body .ss-nav .ss-nav__item[aria-current="page"] {
-  color: #a8a7a2 !important;
+  color: #f2f1ec !important;
   font-weight: 500;
 }
 
@@ -3415,14 +3415,17 @@ html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
 
 /* 55. FOUR TYPE GROUPS, TIGHTER STILL, APP MOTION ----------------------------
    One system of type on every page -- four groups, nothing in between:
-     NAV    12px  500  #a8a7a2  the bar's words
-     TITLE  9.375px 500  #8a8984  product names (cards, product page, bag),
+     NAV    12px  500  #f2f1ec  the bar's words
+     TITLE  9.375px 500  #f2f1ec  product names (cards, product page, bag),
                                   category names, page titles, the total
-     BODY   8.4px 400  #a8a7a2  description, policy text, prices, options,
+     BODY   8.4px 400  #bcbbb6  description, policy text, prices, options,
                                   labels, buttons (500 on buttons), links
-     META   7.8px 400  #a9a8a3  the date (barely there), footer, tax note,
+     META   7.8px 400  #75746f  the date (barely there), footer, tax note,
                                   gallery counter, size-chart note
-   Item names sit a step lighter than the nav words, so the bar leads.
+   Item names now share the nav words' brightness, as on MDR.
+   Brightness matched to Modern Day Religion: nav/titles/button type
+   #f2f1ec (MDR ink #f7f0e4), body #bcbbb6 (MDR graphite #bfbab1),
+   meta #75746f (MDR muted #77746f) -- same luminance, Stay Solid hue.
    Tighter again: smaller logo, shorter controls (buttons 34px, options
    26px, stepper 32px), shorter product frame (230px), tighter grids and
    footer. The bag stacks the quantity stepper on top of REMOVE, at the
@@ -3432,10 +3435,10 @@ html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
    another (25ms apart), the size chart drops open, the nav words and
    everything tappable press in. All 90-200ms. */
 :root {
-  --ss-ink-title: #8a8984;
-  --ss-ink-meta: #4a4946;
+  --ss-ink-title: #f2f1ec;
+  --ss-ink-meta: #75746f;
   --ss-ink-product: var(--ss-ink-title);
-  --ss-ink-product-price: #a8a7a2;
+  --ss-ink-product-price: #bcbbb6;
   --ss-t-nav: 12px;
   --ss-t-title: 9.375px;
   --ss-t-body: 8.4px;
@@ -3459,7 +3462,7 @@ html body :is(.product__description, .product__description *, .shopify-policy__b
 }
 
 html body :is(.product__description, .shopify-policy__body, .rte, .product-option, .totals__subtotal, .continue-shopping-btn, .form__label, cart-remove-button .button, .cart-item__remove-label) {
-  color: #a8a7a2 !important;
+  color: #bcbbb6 !important;
 }
 
 html body :is(.price-item, .price, .cart-item__final-price, .cart-item__price-wrapper .price) {
@@ -3644,17 +3647,17 @@ html body .ss-navbar {
 
 html body .mini-cart-content,
 html body .mini-cart-content :not(button):not(.button):not(a.checkout-btn) {
-  color: #a8a7a2 !important;
+  color: #bcbbb6 !important;
 }
 
 /* META colours: only the date is barely there; footer links keep the
    policy-link grey everything was matched to; small notes the title grey */
 html body footer :is(.copyright__content, .copyright__content a):not(#ss-x) {
-  color: #a8a7a2 !important;
+  color: #bcbbb6 !important;
 }
 
 html body :is(.cart__footer .tax-note, .slider-counter, .slider-counter *, .ss-size-chart__note) {
-  color: var(--ss-ink-title) !important;
+  color: #bcbbb6 !important;
 }
 
 html[data-ss-cart-page] .cart__items {
@@ -3736,7 +3739,7 @@ html[data-ss-cart-page] .cart-item__error:not(:has(.cart-item__error-text:not(:e
 html body .mini-cart-popup :is(.checkout-btn, .keep-shopping-btn):not(#ss-x) {
   background-color: #262624 !important;
   border-color: #262624 !important;
-  color: #e6e5e0 !important;
+  color: #f2f1ec !important;
 }
 
 html body .mini-cart-popup:not(#ss-x) {
@@ -3746,5 +3749,5 @@ html body .mini-cart-popup:not(#ss-x) {
 /* selected size / colour: a clearly lighter fill than the rest */
 html body .ss-options input[type="radio"]:checked + label:not(#ss-x) {
   background-color: #3a3a37 !important;
-  color: #f0efea !important;
+  color: #ffffff !important;
 }
