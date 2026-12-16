@@ -2835,3 +2835,21 @@ html body .ss-options input[type="radio"]:checked + label {
 html body quantity-input.quantity .quantity__input {
   border-color: var(--ss-line) !important;
 }
+
+/* 48. NO BORDERS; THE SELECTED ONE GETS THE LINE ---------------------------
+   Buttons, steppers and selectors have no visible border. The selected
+   size/colour (the highlighted item) takes the edge the buttons had:
+   1px of var(--ss-line). The 1px stays reserved (transparent) everywhere,
+   so selecting never shifts anything. */
+html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__button, .product-form__submit, .shopify-payment-button__button--unbranded),
+html body .button--secondary,
+html body .ss-options input[type="radio"] + label,
+html body quantity-input.quantity,
+html body quantity-input.quantity .quantity__input,
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
+  border: 1px solid transparent !important;
+}
+
+html body .ss-options input[type="radio"]:checked + label {
+  border-color: var(--ss-line) !important;
+}
