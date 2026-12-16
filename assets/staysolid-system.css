@@ -2810,3 +2810,28 @@ html[data-ss-cart-page] .title-wrapper-with-link > a {
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
   border-top: 1px solid var(--ss-line) !important;
 }
+
+/* 47. BUTTON AND SELECTOR EDGES = THE BAG LIST'S RULES -----------------------
+   The black buttons, steppers, selectors (and the card SOLD OUT badge)
+   take the exact line between items in the bag: 1px of var(--ss-line). The
+   selected size/colour keeps its brighter edge so it still reads as chosen. */
+:root {
+  --ss-black-edge: var(--ss-line);
+}
+
+html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__button, .product-form__submit, .shopify-payment-button__button--unbranded),
+html body .button--secondary,
+html body .ss-options input[type="radio"] + label,
+html body quantity-input.quantity,
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
+  border-width: 1px !important;
+  border-color: var(--ss-line) !important;
+}
+
+html body .ss-options input[type="radio"]:checked + label {
+  border-color: rgba(250, 249, 246, 0.7) !important;
+}
+
+html body quantity-input.quantity .quantity__input {
+  border-color: var(--ss-line) !important;
+}
