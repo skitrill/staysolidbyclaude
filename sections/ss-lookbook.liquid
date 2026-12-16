@@ -414,7 +414,10 @@
     display: none;
   }
 
+  /* display: block -- the base theme hides empty divs (div:empty), and the
+     backdrop is one, which left the grid showing sharp behind the photo */
   .ss-lb-viewer__backdrop {
+    display: block !important;
     position: absolute;
     inset: 0;
     background: rgba(250, 249, 246, 0.92);
