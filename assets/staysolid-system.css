@@ -1992,8 +1992,8 @@ html body .ss-return__arrow {
    The bar (and the RETURN tab hanging from it) takes exactly the SOLD OUT
    badge's background (.card__badge .badge, §6): graphite at 50%
    (rgba(18, 18, 18, 0.5)) over a 6px blur of what passes behind -- and,
-   like the badge, its text is the light page ink. A thin (1px) off-white
-   border (--ss-primary); no outline, inner light or shadow. Same rectangle,
+   like the badge, its text is the light page ink. A thin (1px) border as
+   bright as the badge's own (rgba(255, 255, 255, 0.22)); no outline, inner light or shadow. Same rectangle,
    size and position (§31). RETURN shares the bar's bottom edge, so it has
    no top border of its own. Words still turn graphite over something bright
    (ss-nav.js). */
@@ -2002,7 +2002,7 @@ html body :is(.ss-nav, .ss-return) {
   background-clip: border-box !important;
   -webkit-backdrop-filter: blur(6px) !important;
   backdrop-filter: blur(6px) !important;
-  border: 1px solid var(--ss-primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
   outline: 0 !important;
   box-shadow: none !important;
   color: var(--ss-text);
