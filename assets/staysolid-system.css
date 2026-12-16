@@ -2337,3 +2337,40 @@ html body .section-header {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+/* 40. BAG COUNT: BRACKETED -------------------------------------------------
+   BAG (3): the count is plain text in brackets right after the word -- same
+   size, weight, tracking and colour as the nav words, no coloured block.
+   It sits in the line (a word-space after BAG); like before it only exists
+   while the bag holds something, and fades in and out (ss-nav.js). */
+html body .ss-nav__count {
+  position: static;
+  display: inline;
+  min-width: 0;
+  height: auto;
+  margin: 0 0 0 0.3em;
+  padding: 0;
+  background: none !important;
+  color: inherit !important;
+  font-size: 1em;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+  text-shadow: none;
+}
+
+html body .ss-nav__count::before {
+  content: '(';
+}
+
+html body .ss-nav__count::after {
+  content: ')';
+}
+
+html body .ss-nav__count.is-empty {
+  display: none;
+}
+
+html body .ss-nav__count.is-ticking {
+  animation: ss-count-fade-in var(--ss-fast) linear;
+}
