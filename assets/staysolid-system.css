@@ -1778,9 +1778,8 @@ html.ss-bag-deep {
      12px     navigation, weight 500
    Regular weight (400) everywhere else; lines tight (1.1, metadata 1.25,
    running text 1.3); tracking 0.02em, 0.03em on the nav and buttons.
-   Everything in small letters -- the theme's older "everything in caps"
-   rules (layout/theme.liquid) are overruled here; what a shopper types in
-   a field stays exactly as typed. Comes last in the file so it wins. */
+   Everything in capitals; what a shopper types in a field stays exactly
+   as typed. Comes last in the file so it wins. */
 :root {
   --ss-font: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --ss-nav-font: var(--ss-font);
@@ -1817,12 +1816,12 @@ html body *:not(#ss-x) {
   font-family: var(--ss-font) !important;
 }
 
-/* small letters, everywhere */
+/* capitals, everywhere */
 html body,
 html body *:not(#ss-x),
 html body *:not(#ss-x)::before,
 html body *:not(#ss-x)::after {
-  text-transform: lowercase !important;
+  text-transform: uppercase !important;
 }
 
 html body :is(input, textarea, select, [contenteditable]):not(#ss-x) {
@@ -1830,7 +1829,7 @@ html body :is(input, textarea, select, [contenteditable]):not(#ss-x) {
 }
 
 html body :is(input, textarea)::placeholder {
-  text-transform: lowercase !important;
+  text-transform: uppercase !important;
 }
 
 /* the nav and RETURN: MDR's nav weight */
