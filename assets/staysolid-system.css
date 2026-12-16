@@ -3409,3 +3409,256 @@ html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
     margin-top: 4px !important;
   }
 }
+
+/* 55. FOUR TYPE GROUPS, TIGHTER STILL, APP MOTION ----------------------------
+   One system of type on every page -- four groups, nothing in between:
+     NAV    12px  500  #73726d  the bar's words
+     TITLE  9.375px 500  #8a8984  product names (cards, product page, bag),
+                                  category names, page titles, the total
+     BODY   8.4px 400  #73726d  description, policy text, prices, options,
+                                  labels, buttons (500 on buttons), links
+     META   7.8px 400  #a9a8a3  the date (barely there), footer, tax note,
+                                  gallery counter, size-chart note
+   Item names sit a step lighter than the nav words, so the bar leads.
+   Tighter again: smaller logo, shorter controls (buttons 34px, options
+   26px, stepper 32px), shorter product frame (230px), tighter grids and
+   footer. The bag stacks the quantity stepper on top of REMOVE, at the
+   right.
+   Motion: pages cross-fade like an app (view transitions; the nav bar
+   stays put), cards / category names / bag items rise in one after
+   another (25ms apart), the size chart drops open, the nav words and
+   everything tappable press in. All 90-200ms. */
+:root {
+  --ss-ink-title: #8a8984;
+  --ss-ink-meta: #a9a8a3;
+  --ss-ink-product: var(--ss-ink-title);
+  --ss-ink-product-price: #73726d;
+  --ss-t-nav: 12px;
+  --ss-t-title: 9.375px;
+  --ss-t-body: 8.4px;
+  --ss-t-meta: 7.8px;
+}
+
+/* -- TITLE -- */
+html body :is(.card__heading, .card__heading a, .product__title :is(h1, h2, .h1), .cart-item__name, .ss-index__name, .shopify-policy__title h1, .main-page-title, .title--primary, .ss-lookbook__heading, .totals__subtotal-value) {
+  font-size: var(--ss-t-title) !important;
+  font-weight: 500 !important;
+  color: var(--ss-ink-title) !important;
+  letter-spacing: var(--ss-track-tight) !important;
+  line-height: 1.25 !important;
+}
+
+/* -- BODY -- */
+html body :is(.product__description, .product__description *, .shopify-policy__body, .shopify-policy__body *, .rte, .rte *, .price-item, .price, .cart-item__final-price, .cart-item__price-wrapper .price, .product-option, .product-option *, .totals__subtotal, .continue-shopping-btn, .ss-options label, .form__label, .product-form__input .form__label, cart-remove-button .button, .cart-item__remove-label, .mini-cart-content, .mini-cart-content *) {
+  font-size: var(--ss-t-body) !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+}
+
+html body :is(.product__description, .shopify-policy__body, .rte, .product-option, .totals__subtotal, .continue-shopping-btn, .form__label, cart-remove-button .button, .cart-item__remove-label) {
+  color: #73726d !important;
+}
+
+html body :is(.price-item, .price, .cart-item__final-price, .cart-item__price-wrapper .price) {
+  color: var(--ss-ink-product-price) !important;
+}
+
+html body :is(.button, .product-form__submit, .cart__checkout-button, .checkout-btn, .keep-shopping-btn) {
+  font-size: var(--ss-t-body) !important;
+  font-weight: 500 !important;
+}
+
+/* -- META -- */
+html body :is(#shopdatetime, .ss-meta, footer .copyright__content, footer .copyright__content a, .cart__footer .tax-note, .slider-counter, .slider-counter *, .ss-size-chart__note, .card__badge .badge) {
+  font-size: var(--ss-t-meta) !important;
+  font-weight: 400 !important;
+}
+
+html body :is(#shopdatetime, .ss-meta) {
+  color: var(--ss-ink-meta) !important;
+  opacity: 0.75;
+}
+
+html body :is(footer .copyright__content, footer .copyright__content a, .cart__footer .tax-note, .slider-counter, .slider-counter *, .ss-size-chart__note) {
+  color: var(--ss-ink-meta) !important;
+}
+
+html body .ss-size-chart__trigger {
+  font-size: var(--ss-t-meta) !important;
+}
+
+/* -- tighter -- */
+html body .header__heading-logo,
+html body .header__heading-logo-wrapper img {
+  max-height: 34px !important;
+  width: auto !important;
+}
+
+html body :is(#shopdatetime, .ss-meta),
+html body:has(.product__info-container) :is(#shopdatetime, .ss-meta) {
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+html body :is(.button:not(.button--tertiary):not(.link), .product-form__submit, .cart__checkout-button) {
+  min-height: 34px !important;
+  height: 34px !important;
+}
+
+html body .cart__dynamic-checkout-buttons {
+  --shopify-accelerated-checkout-button-block-size: 34px !important;
+  --shopify-accelerated-checkout-row-gap: 6px !important;
+}
+
+html body .ss-options input[type="radio"] + label {
+  min-height: 26px !important;
+  height: 26px !important;
+}
+
+html body .product__info-container :is(.ss-buy-qty quantity-input, .product-form__quantity quantity-input) {
+  height: 34px !important;
+}
+
+html body .product__info-container > * + * {
+  margin-top: 8px;
+}
+
+html body .product__info-container variant-radios fieldset + fieldset {
+  margin-top: 6px !important;
+}
+
+@media screen and (max-width: 749px) {
+  html body .product__media-list .product__media {
+    padding-top: 230px !important;
+  }
+}
+
+html body .product-grid {
+  row-gap: 10px !important;
+}
+
+html body footer .footer__content-bottom,
+html body:has(.product__info-container) .footer__content-bottom {
+  padding-top: 16px !important;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html body footer .footer__copyright {
+  gap: 4px !important;
+}
+
+/* -- bag: stepper on top of REMOVE, at the right -- */
+html[data-ss-cart-page] .cart-item__quantity-wrapper {
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+}
+
+html[data-ss-cart-page] .cart-item__quantity quantity-input {
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+html[data-ss-cart-page] cart-remove-button .button {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 2px 0 !important;
+}
+
+html[data-ss-cart-page] tr.cart-item {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* -- motion -- */
+@view-transition {
+  navigation: auto;
+}
+
+html body .ss-navbar {
+  view-transition-name: ss-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+::view-transition-group(ss-nav) {
+  animation: none;
+}
+
+@keyframes ss-pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ss-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *) {
+    animation: ss-pop-in 200ms var(--ss-ease) both;
+  }
+
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(1) { animation-delay: 40ms; }
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(2) { animation-delay: 65ms; }
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(3) { animation-delay: 90ms; }
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(4) { animation-delay: 115ms; }
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(5) { animation-delay: 140ms; }
+  html body :is(.product-grid > .grid__item, .ss-index__item, tr.cart-item, .product__info-container > *):nth-child(n+6) { animation-delay: 160ms; }
+
+  html body .ss-size-chart[open] .ss-size-chart__content {
+    animation: ss-drop 160ms var(--ss-ease) both;
+  }
+
+  html body .ss-nav__item {
+    transition: transform var(--ss-fast) var(--ss-ease), color var(--ss-fast) var(--ss-ease);
+  }
+
+  html body .ss-nav__item:active {
+    transform: scale(0.94);
+  }
+
+  html body .ss-index__row:active .ss-index__name {
+    display: inline-block;
+    transform: scale(0.96);
+    transition: transform var(--ss-fast) var(--ss-ease);
+  }
+
+  html body .card-wrapper {
+    transition: transform var(--ss-fast) var(--ss-ease);
+  }
+
+  html body .card-wrapper:active {
+    transform: scale(0.98);
+  }
+}
+
+html body .mini-cart-content,
+html body .mini-cart-content :not(button):not(.button):not(a.checkout-btn) {
+  color: #73726d !important;
+}
+
+/* META colours: only the date is barely there; footer links keep the
+   policy-link grey everything was matched to; small notes the title grey */
+html body footer :is(.copyright__content, .copyright__content a):not(#ss-x) {
+  color: #73726d !important;
+}
+
+html body :is(.cart__footer .tax-note, .slider-counter, .slider-counter *, .ss-size-chart__note) {
+  color: var(--ss-ink-title) !important;
+}
+
+html[data-ss-cart-page] .cart__items {
+  padding-bottom: 6px !important;
+}
+
+html[data-ss-cart-page] .cart__footer {
+  padding-top: 6px !important;
+  margin-top: 0 !important;
+}
