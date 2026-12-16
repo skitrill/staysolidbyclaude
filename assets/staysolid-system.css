@@ -2062,3 +2062,11 @@ html body .slideshow.banner {
   max-width: var(--ss-nav-w);
   margin-inline: auto;
 }
+
+/* 34. NAVIGATION: NO BORDER -------------------------------------------------
+   The bar has no border at all -- its background, lift (shadow, top light)
+   and size stay as they are. The edge keeps a transparent 0.5px so the
+   bar's box doesn't change. */
+html body .ss-nav {
+  border-color: transparent !important;
+}
