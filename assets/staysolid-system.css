@@ -3142,3 +3142,126 @@ html body main input:not([type="radio"]):not([type="checkbox"]):not([type="hidde
 html body iframe {
   border: 0 !important;
 }
+
+/* 51. ONE ALIGNMENT, ONE INK, QUIET CATEGORIES -------------------------------
+   - alignment: the CATEGORIES rule, site-wide. Every stack of text is
+     flush left; a stack that sits on its own in the middle of the page
+     (footer, bag totals, headings, the date, CONTINUE SHOPPING) shrinks to
+     its text and stays centred as a block. Product cards: name and price
+     flush left under the picture; product page: title and price flush left
+     with the options and description below them.
+   - ink: everything that was darker than the policy links (#73726d) now
+     uses that same grey -- names, prices, titles, labels, body, nav words.
+     Type on black buttons/selected options stays off-white.
+   - CATEGORIES: tapping a name shows no highlight (no black fill, no tap
+     flash, no focus ring for touch; keyboard focus still gets a ring). */
+html:root,
+html.ss-bag-deep {
+  --ss-text: #73726d;
+  --ss-ink-price: #73726d;
+  --ss-ink-nav: #73726d;
+  --ss-secondary: #73726d;
+  --ss-ink-product: #73726d;
+  --ss-ink-product-price: #73726d;
+  --color-base-text: 115, 114, 109;
+  --color-foreground: 115, 114, 109;
+}
+
+html body .ss-nav .ss-nav__item[aria-current="page"] {
+  color: #73726d !important;
+  font-weight: 500;
+}
+
+/* -- alignment ------------------------------------------------------------ */
+/* cards */
+html body .card__information,
+html body .card-information,
+html body .card__heading,
+html body .card__heading a,
+html body .product-grid .card-wrapper > .card > .card__content .card__information {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+html body .card-information :is(.price, .price__container, .price__regular, .price__sale),
+html body .product-grid .card-information :is(.price, .price__container) {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* product page */
+html body .product__info-container > .product__title,
+html body .product__info-container > .product__title :is(h1, h2, .h1),
+html body .product__info-container > [id^="price-"],
+html body .product__info-container > [id^="price-"] .price {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* centred stacks: shrink to the text, sit in the middle, read flush left */
+html body .footer__copyright,
+html body .cart__footer .cart__blocks,
+html body .ss-index__list,
+html body .ss-lookbook__heading,
+html body main .title-wrapper-with-link,
+html body main :is(.main-page-title, .title--primary) {
+  width: fit-content !important;
+  max-width: 100%;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+
+html body .footer__copyright :is(.copyright__content, .policies, .policies li, .policies a) {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+html body .footer__copyright {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+html body .footer__copyright .policies {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  width: auto !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+}
+
+html body .cart__footer :is(.totals, .tax-note, .cart__ctas) {
+  text-align: left !important;
+}
+
+html body .cart__footer .totals {
+  justify-content: space-between !important;
+}
+
+/* running text (policies, pages, search) */
+html body main :is(.rte, .rte p, .rte li, .rte h1, .rte h2, .rte h3, .shopify-policy__title, .shopify-policy__title h1, .shopify-policy__body) {
+  text-align: left !important;
+}
+
+/* -- CATEGORIES: no highlight on tap ------------------------------------- */
+html body .ss-index__row,
+html body .ss-index__row:is(:hover, :active, :focus, [aria-expanded="true"]) {
+  background-color: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html body .ss-index__row:is(:hover, :active, :focus, [aria-expanded="true"]) .ss-index__name {
+  color: var(--ss-ink-product) !important;
+  text-decoration: none !important;
+}
+
+html body .ss-index__row:focus-visible {
+  outline: 1px solid var(--ss-muted) !important;
+  outline-offset: 2px;
+}
