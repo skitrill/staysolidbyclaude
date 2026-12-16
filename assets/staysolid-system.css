@@ -3265,3 +3265,16 @@ html body .ss-index__row:focus-visible {
   outline: 1px solid var(--ss-muted) !important;
   outline-offset: 2px;
 }
+
+/* 52. BAG: THE ITEM LINES COME BACK, VERY LIGHT -----------------------------
+   Only the bag's list gets its rules back: a line above the first item,
+   between items and under the last -- edge to edge on phones (§45), in a
+   very light ink (6%) so the page still reads as one sheet. */
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item {
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.06) !important;
+}
+
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
+  border-top: 1px solid rgba(20, 20, 20, 0.06) !important;
+}
