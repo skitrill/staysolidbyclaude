@@ -2240,3 +2240,44 @@ html body:has(.product__info-container) .footer__content-bottom {
     --ss-nav-w: min(calc((100vw - 2 * var(--ss-nav-inset)) * 0.6), 480px);
   }
 }
+
+/* 37. EDGE TO EDGE + A FLAT NAVIGATION LAYER --------------------------------
+   iOS: the page runs under the status bar (viewport-fit=cover, the only
+   viewport tag in layout/theme.liquid). Nothing fixed covers the top strip,
+   so product images and the page scroll up behind the clock and the Dynamic
+   Island the way punkandyo.com does, and iOS lays its own soft blur over
+   them. The canvas (html/body) is the page graphite, painted before any
+   stylesheet, so pulling past either end shows graphite -- never white.
+   The bottom keeps clear of the home indicator.
+
+   The bar: a flat, suspended layer, not a button -- same place, size and
+   type, sharp corners; no shadow, no top light, no border; a plain
+   graphite tint with a quiet 8px blur (no saturation/contrast boost, so it
+   doesn't read as glass). It never animates. */
+html,
+body {
+  background-color: var(--ss-bg);
+  overscroll-behavior-x: none;
+}
+
+html body footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html body .ss-nav,
+html body .ss-nav:is(:hover, :focus-within, :active) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-color: rgba(18, 18, 18, 0.62) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  transform: none;
+  transition: none !important;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body .ss-nav {
+    background-color: rgba(18, 18, 18, 0.92) !important;
+  }
+}
