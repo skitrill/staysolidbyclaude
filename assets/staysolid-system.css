@@ -2374,3 +2374,12 @@ html body .ss-nav__count.is-empty {
 html body .ss-nav__count.is-ticking {
   animation: ss-count-fade-in var(--ss-fast) linear;
 }
+
+/* the count dims with its word (§4: other pages' words sit a step back) */
+html body .ss-nav__count {
+  opacity: 0.8;
+}
+
+html body .ss-nav__item[aria-current="page"] .ss-nav__count {
+  opacity: 1;
+}
