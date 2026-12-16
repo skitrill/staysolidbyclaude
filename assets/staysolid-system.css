@@ -2281,3 +2281,37 @@ html body .ss-nav:is(:hover, :focus-within, :active) {
     background-color: rgba(18, 18, 18, 0.92) !important;
   }
 }
+
+/* 38. NAVIGATION: NOTHING FOR iOS TO TINT THE STATUS BAR WITH ---------------
+   iOS Safari 26 colours the status-bar area with the background of a fixed
+   element near the top of the screen -- it was taking the bar's graphite
+   and painting it over the top strip, hiding the photos scrolling behind
+   it. The bar's own box (and the fixed .ss-navbar around it) now has no
+   background at all; the same tint and blur are drawn by a layer behind
+   the words (::before), so the bar looks exactly as before and Safari
+   finds no colour to borrow -- the page shows through under the clock. */
+html body .ss-navbar,
+html body .ss-nav,
+html body .ss-nav:is(:hover, :focus-within, :active) {
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html body .ss-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgba(18, 18, 18, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body .ss-nav::before {
+    background-color: rgba(18, 18, 18, 0.92);
+  }
+}
