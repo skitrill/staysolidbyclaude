@@ -3662,3 +3662,69 @@ html[data-ss-cart-page] .cart__footer {
   padding-top: 6px !important;
   margin-top: 0 !important;
 }
+
+/* 56. BAG LIST: SHORTER ROWS, FAINTER LINES ---------------------------------
+   Each item is shorter: a 56px picture, tighter lines of text, a 24px
+   stepper over REMOVE, 7px above and below. The rules between items are
+   fainter still (3.5%). */
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item {
+  border-bottom-color: rgba(20, 20, 20, 0.035) !important;
+}
+
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
+  border-top-color: rgba(20, 20, 20, 0.035) !important;
+}
+
+@media screen and (max-width: 749px) {
+  html[data-ss-cart-page] tr.cart-item {
+    grid-template-columns: 56px minmax(0, 1fr) auto !important;
+    column-gap: 10px !important;
+    row-gap: 2px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__media {
+    width: 56px !important;
+  }
+}
+
+html[data-ss-cart-page] .cart-item__details,
+html[data-ss-cart-page] .cart-item__details * {
+  line-height: 1.2 !important;
+}
+
+html[data-ss-cart-page] .cart-item__details > * + * {
+  margin-top: 1px !important;
+}
+
+html[data-ss-cart-page] .cart-item__quantity quantity-input {
+  height: 24px !important;
+  min-height: 24px !important;
+  width: 84px !important;
+}
+
+html[data-ss-cart-page] .cart-item__quantity-wrapper {
+  gap: 2px !important;
+}
+
+html[data-ss-cart-page] cart-remove-button .button {
+  padding: 1px 0 !important;
+  line-height: 1.2 !important;
+}
+
+html[data-ss-cart-page] cart-remove-button {
+  height: auto !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+}
+
+html[data-ss-cart-page] .cart-item__media :is(.cart-item__image-container, img) {
+  height: 56px !important;
+  max-height: 56px !important;
+}
+
+html[data-ss-cart-page] .cart-item__error:empty,
+html[data-ss-cart-page] .cart-item__error:not(:has(.cart-item__error-text:not(:empty))) {
+  display: none !important;
+}
