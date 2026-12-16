@@ -2634,3 +2634,92 @@ html body .card__badge .badge {
   letter-spacing: var(--ss-track) !important;
   line-height: 1 !important;
 }
+
+/* 45. BAG PAGE: EDGE LINES, RIGHT-HAND CONTROLS, BLACK BUTTONS -------------
+   (cart page only: html[data-ss-cart-page], layout/theme.liquid)
+   - phones: the rules between items (and under ITEM / TOTAL) run to the
+     screen edges -- the list is full-bleed, its contents keep the 20px
+     gutter;
+   - CONTINUE SHOPPING without the arrow;
+   - each item is shorter: a smaller picture, the quantity stepper and
+     REMOVE sit at the right, straight under the options;
+   - every button on the page (CHECK OUT, the quantity steppers) is solid
+     black with light type and a hairline edge. Shop Pay / Google Pay are
+     drawn by Shopify in their own brand colours and can't be restyled. */
+html[data-ss-cart-page] .ss-link-arrow__icon {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  html[data-ss-cart-page] .cart-items {
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin-inline: -20px !important;
+  }
+
+  html[data-ss-cart-page] .cart-items :is(thead tr, tr.cart-item) {
+    padding-inline: 20px !important;
+  }
+
+  html[data-ss-cart-page] tr.cart-item {
+    grid-template-columns: 72px minmax(0, 1fr) auto !important;
+    column-gap: 12px !important;
+    row-gap: 6px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__media {
+    width: 72px !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__details dl {
+    margin: 2px 0 0 !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__details :is(.product-option, dl > div) {
+    margin-top: 0 !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__details > p.product-option:empty {
+    display: none !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__quantity {
+    align-self: end;
+  }
+
+  html[data-ss-cart-page] .cart-item__quantity-wrapper {
+    justify-content: flex-end !important;
+    gap: 12px !important;
+  }
+
+  html[data-ss-cart-page] .cart-item__quantity quantity-input {
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+}
+
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button, .button:not(.button--tertiary):not(.continue-shopping-btn)),
+html[data-ss-cart-page] main quantity-input,
+html[data-ss-cart-page] main quantity-input :is(.quantity__button, .quantity__input) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: var(--ss-text) !important;
+}
+
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
+  border: 0.5px solid rgba(250, 249, 246, 0.22) !important;
+  box-shadow: none !important;
+}
+
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button)::before,
+html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button)::after {
+  display: none !important;
+}
+
+@media (hover: hover) {
+  html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button):hover {
+    background-color: #0b0b0b !important;
+  }
+}
