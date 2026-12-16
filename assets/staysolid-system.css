@@ -1987,3 +1987,39 @@ html body .ss-return__arrow {
     transform: none;
   }
 }
+
+/* 32. NAVIGATION: SOLID LOGO ORANGE ----------------------------------------
+   The bar (and the RETURN tab hanging from it) is a solid block of the
+   STAYSOLID logo's orange (--ss-orange) with dark text (--ss-on-orange):
+   no glass, no blur, no border, outline or shadow. The hairline stays as a
+   transparent 1px edge, so the bar keeps its exact size. The words no
+   longer flip colour over bright images -- the background is always the
+   same -- and the BAG count turns dark with orange digits so it still
+   reads on the orange. Size, weight, spacing, height, width and position
+   are unchanged (§31). */
+html body :is(.ss-nav, .ss-return),
+html body :is(.ss-nav, .ss-return):is(:hover, :focus, :focus-visible, :active) {
+  background-color: var(--ss-orange) !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--ss-on-orange) !important;
+}
+
+html body :is(.ss-nav__item, .ss-return),
+html body :is(.ss-nav__item, .ss-return).is-on-light {
+  color: var(--ss-on-orange) !important;
+  text-shadow: none !important;
+}
+
+html body .ss-nav__item:focus-visible {
+  outline: 1px solid var(--ss-on-orange);
+  outline-offset: 2px;
+}
+
+html body .ss-nav__count {
+  background-color: var(--ss-on-orange);
+  color: var(--ss-orange);
+}
