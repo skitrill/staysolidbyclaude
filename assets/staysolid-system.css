@@ -3039,3 +3039,106 @@ html body .price__badge-sold-out {
 html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label {
   color: #8a8984 !important;
 }
+
+/* 50. ONE PAGE: NO DIVIDERS; SOFTER PRODUCT TYPE; CATEGORY LIST -------------
+   - no line anywhere: header, footer, the bag's item rules, the size-chart
+     table, the zoom toggle; the search field gets a stone fill in place of
+     its outline. The page reads as one continuous sheet of paper.
+   - product names and prices (cards, product page, bag, mini-bag, the
+     CATEGORIES names) a step softer than the page's ink: names #4b4a46
+     (~8:1), prices #6b6a65 (~5:1).
+   - CATEGORIES: the names share one left edge, and that stack sits in the
+     middle of the page (a 3-column grid: the names take the middle column,
+     an opened category's products span the full width). */
+:root {
+  --ss-ink-product: #4b4a46;
+  --ss-ink-product-price: #6b6a65;
+}
+
+html body :is(.header-wrapper, .section-header .header-wrapper, .footer, .footer__content-top, .footer__content-bottom, .cart__items, .cart__footer, .cart-items, .cart-items thead, .cart-items thead tr, tr.cart-item, .totals, .tax-note, .cart__ctas, .product__accordion, .accordion, .collapsible-content, hr) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
+  border-top: 0 !important;
+}
+
+html body hr {
+  display: none !important;
+}
+
+html body .ss-size-chart__content table,
+html body .ss-size-chart__content :is(th, td),
+html body .rte table,
+html body .rte :is(th, td) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .product-media-modal__toggle {
+  border: 0 !important;
+}
+
+html body .field__input,
+html body input[type="search"],
+html body .search__input {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--ss-stone) !important;
+}
+
+html body .field::before,
+html body .field::after,
+html body .field__input:focus ~ .field__label::after {
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* softer product type */
+html body :is(.card__heading, .card__heading a, .card-information__text),
+html body .product__title :is(h1, h2, .h1),
+html body :is(.cart-item__name, .cart-notification-product__name, .mini-cart-popup [class*="title"], .mini-cart-popup [class*="name"]),
+html body .ss-index__name {
+  color: var(--ss-ink-product) !important;
+}
+
+html body :is(.card-information .price, .card-information .price-item, .card-information .price__regular, .card-information .price__sale),
+html body .product__info-container > [id^="price-"] :is(.price, .price-item),
+html body :is(.cart-item__final-price, .cart-item__price-wrapper .price, .cart-item__totals .price) {
+  color: var(--ss-ink-product-price) !important;
+}
+
+/* CATEGORIES: one left edge, centred as a stack */
+html body .ss-index__list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+}
+
+html body .ss-index__item {
+  display: contents !important;
+}
+
+html body .ss-index__row {
+  grid-column: 2;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+html body .ss-index__name {
+  text-align: left !important;
+}
+
+html body .ss-index__panel {
+  grid-column: 1 / -1;
+}
+
+html body main input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not(.quantity__input) {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--ss-stone) !important;
+}
+
+html body iframe {
+  border: 0 !important;
+}
