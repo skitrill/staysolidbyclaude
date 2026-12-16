@@ -2562,3 +2562,75 @@ html body .product__title :is(h1, h2, .h1),
 html body :is(.cart-item__name, .cart-notification-product__name) {
   font-weight: 500 !important;
 }
+
+/* 44. SOFTER WHITES, SMALL SOLD OUT, CENTRED CATEGORIES, PURPLE SIZE CHART ---
+   - every white is #faf9f6 (warm paper white), dimmed against the graphite
+     so nothing glares: text 86%, prices 78%, nav words 86%, light buttons
+     and selected options 70% (a step under the previous #bebdb8);
+   - SOLD OUT (the disabled buy button): small type, hairline 0.5px border;
+   - CATEGORIES page: no numbers, no arrows, no row lines; the names are
+     centred and stacked directly on each other, 11px weight 500 -- a step
+     bigger than before, never bigger or heavier than the nav words (12px/500);
+   - the closed size chart line reads in bright purple. */
+:root,
+html.ss-bag-deep {
+  --ss-white: #faf9f6;
+  --ss-text: #dad9d6;                      /* #faf9f6 at 86% on graphite */
+  --ss-ink-price: #c7c6c4;                 /* 78% */
+  --ss-ink-nav: rgba(250, 249, 246, 0.86);
+  --ss-primary: #b4b3b1;                   /* 70%: ADD TO BAG, CHECK OUT, selected */
+}
+
+/* SOLD OUT */
+html body .product-form__submit[disabled],
+html body .product-form__submit[aria-disabled="true"] {
+  border-width: 0.5px !important;
+  font-size: var(--ss-text-2xs) !important;
+  letter-spacing: var(--ss-track) !important;
+}
+
+/* CATEGORIES */
+html body .ss-index__num,
+html body .ss-index__arrow {
+  display: none !important;
+}
+
+html body .ss-index__list,
+html body .ss-index__item {
+  border: 0 !important;
+}
+
+html body .ss-index__row {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100%;
+  min-height: 0 !important;
+  padding: 7px 0 !important;
+  border: 0 !important;
+  text-align: center;
+}
+
+html body .ss-index__name {
+  flex: 0 1 auto !important;
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: var(--ss-track-tight) !important;
+  text-align: center;
+}
+
+/* SIZE CHART label, closed and open */
+html body .ss-size-chart__trigger,
+html body .ss-size-chart__trigger:hover {
+  color: #b14dff;
+}
+
+/* SOLD OUT on product cards: the same small type as the button, a 0.5px
+   hairline border, tighter padding */
+html body .card__badge .badge {
+  padding: 3px 6px !important;
+  border-width: 0.5px !important;
+  font-size: var(--ss-text-2xs) !important;
+  letter-spacing: var(--ss-track) !important;
+  line-height: 1 !important;
+}
