@@ -3202,3 +3202,49 @@ html[data-ss-cart-page] .cart-items tbody > tr.cart-item {
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
   border-top: 1px solid rgba(20, 20, 20, 0.06) !important;
 }
+
+/* 53. CATEGORIES: CENTRED, STACKED LIKE THE POLICY LINKS --------------------
+   The names sit directly on each other the way PRIVACY / REFUNDS / TERMS
+   do -- no padding between rows, one tight line each -- and are centred,
+   as is everything an opened category shows (its product cards). */
+html body .ss-index__list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0 !important;
+  width: auto !important;
+  margin-inline: 0 !important;
+}
+
+html body .ss-index__item {
+  display: block !important;
+  width: 100%;
+  text-align: center;
+}
+
+html body .ss-index__row {
+  justify-content: center !important;
+  width: 100%;
+  min-height: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+}
+
+html body .ss-index__name {
+  text-align: center !important;
+  line-height: 1.25 !important;
+}
+
+html body .ss-index__panel {
+  padding-block: 10px 14px;
+}
+
+html body .ss-index__panel :is(.card__information, .card-information, .card__heading, .card__heading a) {
+  text-align: center !important;
+  align-items: center !important;
+}
+
+html body .ss-index__panel .card-information :is(.price, .price__container) {
+  justify-content: center !important;
+}
