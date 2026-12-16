@@ -2854,11 +2854,14 @@ html body .ss-options input[type="radio"]:checked + label {
   border-color: var(--ss-line) !important;
 }
 
-/* 49. OFF-WHITE STORE ---------------------------------------------------------
+/* 49. (was) OFF-WHITE STORE -- now the #111111 store: the values below were
+   flipped to Modern Day Religion's header graphite (#111111) with light
+   ink; the structure and groups are unchanged.
+    ---------------------------------------------------------
    The whole site on #faf9f6 (warm paper white) with near-black ink -- the
    colour sections above were written for graphite; this flips them.
    Contrast on #faf9f6: text #141414 ~17:1, prices #2a2a28 ~14:1,
-   labels/description #55544f ~7:1, metadata #73726d ~4.6:1 (all AA).
+   labels/description #55544f ~7:1, metadata #a8a7a2 ~4.6:1 (all AA).
    - buttons (ADD TO BAG, CHECK OUT, CHOOSE OPTIONS, steppers): solid black,
      off-white type -- the strongest thing on the page; hover keeps orange.
    - selectors: unselected sit on a pale stone fill with ink type; the
@@ -2870,59 +2873,59 @@ html body .ss-options input[type="radio"]:checked + label {
      #faf9f6 (layout/theme.liquid), so the status bar and overscroll match. */
 html:root,
 html.ss-bag-deep {
-  --ss-bg: #faf9f6;
-  --ss-surface: #f3f2ee;
-  --ss-surface-raised: #edece7;
-  --ss-stage: radial-gradient(58% 52% at 50% 50%, rgba(0, 0, 0, 0.035), rgba(0, 0, 0, 0) 100%);
+  --ss-bg: #111111;
+  --ss-surface: #161616;
+  --ss-surface-raised: #1b1b1b;
+  --ss-stage: radial-gradient(58% 52% at 50% 50%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 100%);
 
   --ss-white: #faf9f6;
   --ss-text: #141414;
   --ss-ink-price: #2a2a28;
-  --ss-ink-nav: rgba(20, 20, 20, 0.82);
+  --ss-ink-nav: rgba(255, 255, 255, 0.82);
   --ss-secondary: #55544f;
-  --ss-muted: #73726d;
-  --ss-line: rgba(20, 20, 20, 0.12);
-  --ss-line-strong: rgba(20, 20, 20, 0.2);
-  --ss-hover-wash: rgba(20, 20, 20, 0.04);
-  --ss-press: rgba(20, 20, 20, 0.08);
-  --ss-primary: #141414;
-  --ss-on-primary: #faf9f6;
+  --ss-muted: #6a6964;
+  --ss-line: rgba(255, 255, 255, 0.12);
+  --ss-line-strong: rgba(255, 255, 255, 0.2);
+  --ss-hover-wash: rgba(255, 255, 255, 0.04);
+  --ss-press: rgba(255, 255, 255, 0.08);
+  --ss-primary: #262624;
+  --ss-on-primary: #e6e5e0;
   --ss-black-edge: transparent;
-  --ss-stone: #ecebe6;
+  --ss-stone: #1c1c1b;
 
-  --ss-glass-tint: rgba(20, 20, 20, 0.02);
-  --ss-glass-edge: rgba(20, 20, 20, 0.07);
-  --ss-glass-light: rgba(255, 255, 255, 0.5);
+  --ss-glass-tint: rgba(255, 255, 255, 0.02);
+  --ss-glass-edge: rgba(255, 255, 255, 0.07);
+  --ss-glass-light: rgba(255, 255, 255, 0.04);
 
   /* the base theme's own colours (layout/theme.liquid) follow */
   --color-base-text: 20, 20, 20;
-  --color-base-background-1: 250, 249, 246;
-  --color-base-solid-button-labels: 250, 249, 246;
+  --color-base-background-1: 17, 17, 17;
+  --color-base-solid-button-labels: 230, 229, 224;
   --color-base-outline-button-labels: 20, 20, 20;
   --color-base-accent-1: 20, 20, 20;
   --color-base-accent-2: 20, 20, 20;
-  --gradient-base-background-1: #faf9f6;
-  --gradient-base-accent-1: #141414;
-  --gradient-base-accent-2: #141414;
+  --gradient-base-background-1: #111111;
+  --gradient-base-accent-1: #262624;
+  --gradient-base-accent-2: #262624;
   --color-foreground: 20, 20, 20;
-  --color-background: 250, 249, 246;
-  color-scheme: light;
+  --color-background: 17, 17, 17;
+  color-scheme: dark;
 }
 
 html,
 body {
-  background-color: #faf9f6 !important;
+  background-color: #111111 !important;
   color: var(--ss-text);
 }
 
 /* nav: pale paper layer, ink words */
 html body .ss-nav::before {
-  background-color: rgba(250, 249, 246, 0.74) !important;
+  background-color: rgba(17, 17, 17, 0.74) !important;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html body .ss-nav::before {
-    background-color: rgba(250, 249, 246, 0.95) !important;
+    background-color: rgba(17, 17, 17, 0.95) !important;
   }
 }
 
@@ -2940,8 +2943,8 @@ html body .ss-nav .ss-nav__item[aria-current="page"] {
 html body :is(.button:not(.button--tertiary):not(.link), .shopify-challenge__button, .product-form__submit, .shopify-payment-button__button--unbranded),
 html body .button--secondary,
 html[data-ss-cart-page] main :is(#checkout, .cart__checkout-button) {
-  background-color: #141414 !important;
-  color: #faf9f6 !important;
+  background-color: #262624 !important;
+  color: #e6e5e0 !important;
 }
 
 html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-disabled="true"]) {
@@ -2959,12 +2962,12 @@ html body :is(.button, .product-form__submit):is([disabled], :disabled, [aria-di
 /* steppers: black like the buttons */
 html body quantity-input.quantity,
 html body quantity-input.quantity :is(.quantity__button, .quantity__input) {
-  background-color: #141414 !important;
-  color: #faf9f6 !important;
+  background-color: #262624 !important;
+  color: #e6e5e0 !important;
 }
 
 html body quantity-input.quantity .quantity__button svg {
-  color: #faf9f6;
+  color: #e6e5e0;
   fill: currentColor;
 }
 
@@ -2980,38 +2983,38 @@ html body .ss-options input[type="radio"] + label {
 }
 
 html body .ss-options input[type="radio"]:checked + label {
-  background-color: #141414 !important;
-  color: #faf9f6 !important;
+  background-color: #262624 !important;
+  color: #e6e5e0 !important;
   border-color: transparent !important;
 }
 
 html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label {
   background-color: var(--ss-stone) !important;
-  color: #a3a29d !important;
+  color: #55544f !important;
 }
 
 html body .ss-options input[type="radio"].disabled:checked + label {
-  background-color: #8f8e89 !important;
+  background-color: #3a3a38 !important;
   color: #faf9f6 !important;
 }
 
 @media (hover: hover) {
   html body .ss-options input[type="radio"]:not(:checked) + label:hover {
-    background-color: #e3e2dc !important;
+    background-color: #242422 !important;
   }
 }
 
 /* SOLD OUT on cards */
 html body .card__badge .badge {
   border-color: transparent !important;
-  background-color: rgba(20, 20, 20, 0.85) !important;
+  background-color: rgba(17, 17, 17, 0.82) !important;
   color: #faf9f6 !important;
 }
 
 /* size chart label: a purple that holds up on paper */
 html body .ss-size-chart__trigger,
 html body .ss-size-chart__trigger:hover {
-  color: #8f1fff;
+  color: #b14dff;
 }
 
 /* form fields */
@@ -3032,12 +3035,12 @@ html body .button:not(.link):not(.button--tertiary):is([disabled], :disabled, [a
    it reads on paper (~4:1) */
 html body .price .badge.price__badge-sold-out,
 html body .price__badge-sold-out {
-  color: #a86a00 !important;
+  color: #eea620 !important;
 }
 
 /* crossed-out (unavailable) options: a step darker so they're still legible */
 html body .ss-options input[type="radio"]:is(.disabled, :disabled) + label {
-  color: #8a8984 !important;
+  color: #55544f !important;
 }
 
 /* 50. ONE PAGE: NO DIVIDERS; SOFTER PRODUCT TYPE; CATEGORY LIST -------------
@@ -3146,25 +3149,25 @@ html body iframe {
 /* 51. ONE INK, QUIET CATEGORIES ---------------------------------------------
    - (the site-wide flush-left alignment that was here has been taken
      back out; the categories list keeps its own, §50)
-   - ink: everything that was darker than the policy links (#73726d) now
+   - ink: everything that was darker than the policy links (#a8a7a2) now
      uses that same grey -- names, prices, titles, labels, body, nav words.
      Type on black buttons/selected options stays off-white.
    - CATEGORIES: tapping a name shows no highlight (no black fill, no tap
      flash, no focus ring for touch; keyboard focus still gets a ring). */
 html:root,
 html.ss-bag-deep {
-  --ss-text: #73726d;
-  --ss-ink-price: #73726d;
-  --ss-ink-nav: #73726d;
-  --ss-secondary: #73726d;
-  --ss-ink-product: #73726d;
-  --ss-ink-product-price: #73726d;
-  --color-base-text: 115, 114, 109;
-  --color-foreground: 115, 114, 109;
+  --ss-text: #a8a7a2;
+  --ss-ink-price: #a8a7a2;
+  --ss-ink-nav: #a8a7a2;
+  --ss-secondary: #a8a7a2;
+  --ss-ink-product: #a8a7a2;
+  --ss-ink-product-price: #a8a7a2;
+  --color-base-text: 168, 167, 162;
+  --color-foreground: 168, 167, 162;
 }
 
 html body .ss-nav .ss-nav__item[aria-current="page"] {
-  color: #73726d !important;
+  color: #a8a7a2 !important;
   font-weight: 500;
 }
 
@@ -3196,11 +3199,11 @@ html body .ss-index__row:focus-visible {
    very light ink (6%) so the page still reads as one sheet. */
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item {
   border-top: 0 !important;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.06) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
-  border-top: 1px solid rgba(20, 20, 20, 0.06) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
 /* 53. CATEGORIES: CENTRED, STACKED LIKE THE POLICY LINKS --------------------
@@ -3412,10 +3415,10 @@ html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
 
 /* 55. FOUR TYPE GROUPS, TIGHTER STILL, APP MOTION ----------------------------
    One system of type on every page -- four groups, nothing in between:
-     NAV    12px  500  #73726d  the bar's words
+     NAV    12px  500  #a8a7a2  the bar's words
      TITLE  9.375px 500  #8a8984  product names (cards, product page, bag),
                                   category names, page titles, the total
-     BODY   8.4px 400  #73726d  description, policy text, prices, options,
+     BODY   8.4px 400  #a8a7a2  description, policy text, prices, options,
                                   labels, buttons (500 on buttons), links
      META   7.8px 400  #a9a8a3  the date (barely there), footer, tax note,
                                   gallery counter, size-chart note
@@ -3430,9 +3433,9 @@ html body :is(.shopify-policy__body, .rte) :is(ul, ol) {
    everything tappable press in. All 90-200ms. */
 :root {
   --ss-ink-title: #8a8984;
-  --ss-ink-meta: #a9a8a3;
+  --ss-ink-meta: #4a4946;
   --ss-ink-product: var(--ss-ink-title);
-  --ss-ink-product-price: #73726d;
+  --ss-ink-product-price: #a8a7a2;
   --ss-t-nav: 12px;
   --ss-t-title: 9.375px;
   --ss-t-body: 8.4px;
@@ -3456,7 +3459,7 @@ html body :is(.product__description, .product__description *, .shopify-policy__b
 }
 
 html body :is(.product__description, .shopify-policy__body, .rte, .product-option, .totals__subtotal, .continue-shopping-btn, .form__label, cart-remove-button .button, .cart-item__remove-label) {
-  color: #73726d !important;
+  color: #a8a7a2 !important;
 }
 
 html body :is(.price-item, .price, .cart-item__final-price, .cart-item__price-wrapper .price) {
@@ -3641,13 +3644,13 @@ html body .ss-navbar {
 
 html body .mini-cart-content,
 html body .mini-cart-content :not(button):not(.button):not(a.checkout-btn) {
-  color: #73726d !important;
+  color: #a8a7a2 !important;
 }
 
 /* META colours: only the date is barely there; footer links keep the
    policy-link grey everything was matched to; small notes the title grey */
 html body footer :is(.copyright__content, .copyright__content a):not(#ss-x) {
-  color: #73726d !important;
+  color: #a8a7a2 !important;
 }
 
 html body :is(.cart__footer .tax-note, .slider-counter, .slider-counter *, .ss-size-chart__note) {
@@ -3668,11 +3671,11 @@ html[data-ss-cart-page] .cart__footer {
    stepper over REMOVE, 7px above and below. The rules between items are
    fainter still (3.5%). */
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item {
-  border-bottom-color: rgba(20, 20, 20, 0.035) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.035) !important;
 }
 
 html[data-ss-cart-page] .cart-items tbody > tr.cart-item:first-child {
-  border-top-color: rgba(20, 20, 20, 0.035) !important;
+  border-top-color: rgba(255, 255, 255, 0.035) !important;
 }
 
 @media screen and (max-width: 749px) {
@@ -3727,4 +3730,21 @@ html[data-ss-cart-page] .cart-item__media :is(.cart-item__image-container, img) 
 html[data-ss-cart-page] .cart-item__error:empty,
 html[data-ss-cart-page] .cart-item__error:not(:has(.cart-item__error-text:not(:empty))) {
   display: none !important;
+}
+
+/* the added-to-bag popup's buttons on the graphite */
+html body .mini-cart-popup :is(.checkout-btn, .keep-shopping-btn):not(#ss-x) {
+  background-color: #262624 !important;
+  border-color: #262624 !important;
+  color: #e6e5e0 !important;
+}
+
+html body .mini-cart-popup:not(#ss-x) {
+  background-color: #161616 !important;
+}
+
+/* selected size / colour: a clearly lighter fill than the rest */
+html body .ss-options input[type="radio"]:checked + label:not(#ss-x) {
+  background-color: #3a3a37 !important;
+  color: #f0efea !important;
 }

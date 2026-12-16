@@ -3,7 +3,7 @@
   <head>
 {% include 'booster-seo' %}
 <!-- force status bar color across all platforms -->
-    <meta name="theme-color" content="#faf9f6">
+    <meta name="theme-color" content="#111111">
 
 <!-- iOS Safari -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,9 +19,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    {%- comment -%} off-white (#faf9f6) from the very first paint, before any stylesheet: nothing light can show when the page is pulled past its top or bottom (overscroll) {%- endcomment -%}
-    <meta name="color-scheme" content="light">
-    <style>html,body{background-color:#faf9f6;}</style>
+    {%- comment -%} #111111 from the very first paint, before any stylesheet: nothing light can show when the page is pulled past its top or bottom (overscroll) {%- endcomment -%}
+    <meta name="color-scheme" content="dark">
+    <style>html,body{background-color:#111111;}</style>
     {%- comment -%} one viewport tag only (above, with viewport-fit=cover): a second one here, without it, was the one Safari obeyed, so iOS kept the page out of the status-bar area and painted a solid band there instead of letting content scroll up behind it {%- endcomment -%}
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
