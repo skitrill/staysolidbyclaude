@@ -8,7 +8,8 @@
   2. Filled BAG: on the cart page, while the bag holds something, the
      graphite sinks one shade deeper (html.ss-bag-deep, staysolid-system.css
      §16). Data-driven, so removing the last item lifts it back.
-  3. Compaction: the bar gets a little thinner once the page is scrolled.
+  3. (Compaction removed: the bar keeps one height on every page, at every
+     scroll position.)
   4. Legibility: content scrolls behind smoked glass, so each word (and the
      RETURN tab) reads what is directly underneath it and turns graphite over
      something clearly bright (a white garment). Hysteresis keeps it calm.
@@ -301,7 +302,6 @@
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      nav.classList.toggle('is-compact', window.scrollY > 24);
       var now = Date.now();
       if (now - lastSample > 90) {
         lastSample = now;

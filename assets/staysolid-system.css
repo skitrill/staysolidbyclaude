@@ -1879,3 +1879,111 @@ html body .card__heading:not(#ss-x) a {
 html body .card-information > .price:not(#ss-x) {
   font-size: var(--ss-text-xs) !important;
 }
+
+/* 31. NAVIGATION: RIGID --------------------------------------------------------
+   One bar (snippets/ss-nav.liquid, rendered once in layout/theme.liquid) on
+   every page, phone and desktop: the same height, width, padding, hairline
+   and position everywhere, at every scroll position. Nothing in it resizes
+   or slides:
+   - one height: the scroll compaction (42 -> 38px) is gone;
+   - USER, RACK, CATEGORIES, LOOKBOARD and BAG share one size, weight,
+     tracking and centre line, with even gaps;
+   - the BAG count sits beside BAG without taking room in the line, so the
+     words never shift when it appears or goes;
+   - RETURN, the count and the tap feedback change at once -- short fades,
+     no delays, no scaling or sliding;
+   - the face loads before the bar is painted (display=block in
+     layout/theme.liquid), so the words never re-flow when Outfit arrives. */
+html body .ss-nav,
+html body .ss-nav.is-compact {
+  height: var(--ss-nav-h);
+  box-sizing: border-box;
+  transition: none;
+  contain: layout style;
+}
+
+html body .ss-nav__list {
+  align-items: stretch;
+}
+
+html body .ss-nav__item {
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  font-family: var(--ss-nav-font);
+  font-size: 1em;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: var(--ss-nav-track);
+  line-height: 1;
+  transition: color var(--ss-fast) linear;
+}
+
+html body .ss-nav__word {
+  display: block;
+  line-height: 1;
+  transition: none;
+}
+
+html body .ss-nav__item:active {
+  opacity: 1;
+}
+
+html body .ss-nav__item:active .ss-nav__word {
+  opacity: 0.6;
+}
+
+/* the count: beside BAG, out of the line's flow */
+html body .ss-nav__count {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin: -10px 0 0 5px;
+}
+
+html body .ss-nav__count.is-entering {
+  animation: ss-count-fade-in var(--ss-fast) linear both;
+}
+
+html body .ss-nav__count.is-leaving {
+  animation: ss-count-fade-out var(--ss-fast) linear both;
+}
+
+@keyframes ss-count-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ss-count-fade-out {
+  to { opacity: 0; }
+}
+
+/* RETURN: shown or not -- a short fade in place, no slide, no delay */
+html body .ss-return,
+html body .ss-return.is-shown {
+  transform: none;
+}
+
+html body .ss-return {
+  transition:
+    opacity var(--ss-fast) linear,
+    color var(--ss-fast) linear,
+    visibility 0s linear var(--ss-fast);
+}
+
+html body .ss-return.is-shown {
+  transition:
+    opacity var(--ss-fast) linear,
+    color var(--ss-fast) linear,
+    visibility 0s linear 0s;
+}
+
+html body .ss-return__arrow {
+  transition: none;
+}
+
+@media (hover: hover) {
+  html body .ss-return:hover .ss-return__arrow {
+    transform: none;
+  }
+}
