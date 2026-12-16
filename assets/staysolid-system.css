@@ -1765,3 +1765,118 @@ html.ss-bag-deep {
     scroll-behavior: auto !important;
   }
 }
+
+/* 30. TYPE: OUTFIT ----------------------------------------------------------
+   One face for the whole site -- Outfit (Google Fonts, loaded in
+   layout/theme.liquid), the nav included -- set to moderndayreligion.ws's
+   typography: its sizes, weights, line heights and tracking, measured on
+   that site (root 15px):
+     7.8px    footer, metadata, table heads
+     8.4px    prices, options, small labels
+     9.375px  body, card titles, buttons, labels
+     10.2px   product / page titles
+     12px     navigation, weight 500
+   Regular weight (400) everywhere else; lines tight (1.1, metadata 1.25,
+   running text 1.3); tracking 0.02em, 0.03em on the nav and buttons.
+   Everything in small letters -- the theme's older "everything in caps"
+   rules (layout/theme.liquid) are overruled here; what a shopper types in
+   a field stays exactly as typed. Comes last in the file so it wins. */
+:root {
+  --ss-font: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --ss-nav-font: var(--ss-font);
+  --ss-nav-stretch: 100%;
+  --ss-nav-track: 0.03em;
+  --ss-text-nav: 12px;
+  --ss-text-2xs: 7.8px;
+  --ss-text-xs: 8.4px;
+  --ss-text-sm: 9.375px;
+  --ss-text-md: 9.375px;
+  --ss-text-lg: 10.2px;
+  --ss-track-tight: 0.02em;
+  --ss-track: 0.02em;
+  --ss-track-wide: 0.03em;
+  --ss-lh-tight: 1.1;
+  --ss-lh-meta: 1.25;
+  --ss-lh-body: 1.3;
+  --ss-weight: 400;
+  --ss-weight-title: 400;
+  --font-body-family: var(--ss-font);
+  --font-heading-family: var(--ss-font);
+}
+
+@media screen and (max-width: 359px) {
+  :root {
+    --ss-nav-stretch: 100%;
+  }
+}
+
+/* the face, everywhere (the mini cart and a few older parts name Source
+   Code Pro directly) */
+html body,
+html body *:not(#ss-x) {
+  font-family: var(--ss-font) !important;
+}
+
+/* small letters, everywhere */
+html body,
+html body *:not(#ss-x),
+html body *:not(#ss-x)::before,
+html body *:not(#ss-x)::after {
+  text-transform: lowercase !important;
+}
+
+html body :is(input, textarea, select, [contenteditable]):not(#ss-x) {
+  text-transform: none !important;
+}
+
+html body :is(input, textarea)::placeholder {
+  text-transform: lowercase !important;
+}
+
+/* the nav and RETURN: MDR's nav weight */
+html body :is(.ss-nav, .ss-return) {
+  font-weight: 500;
+  letter-spacing: var(--ss-nav-track);
+}
+
+html body .ss-return {
+  font-size: var(--ss-text-sm);
+}
+
+/* sizes the older rules set directly */
+html body :is(h2, .h2),
+html body .totals__subtotal-value {
+  font-size: var(--ss-text-lg);
+}
+
+html body :is(.product__description, .product__description *) {
+  font-size: 8.7px;
+  line-height: var(--ss-lh-body);
+}
+
+html body .cart-items thead th,
+html body :is(footer .copyright__content, footer .copyright__content a),
+html body .footer__column.footer__localization :is(*, select, button) {
+  font-size: var(--ss-text-2xs) !important;
+}
+
+html body .select__select {
+  font-size: var(--ss-text-md);
+}
+
+/* weights the older rules set directly: one regular weight, 500 only on
+   the final total (MDR's strong step) */
+html body .product-grid :is(.card__heading, .card__heading a) {
+  font-weight: var(--ss-weight);
+}
+
+/* product cards: the theme settings size these directly (!important,
+   layout/theme.liquid) -- MDR's card title and price */
+html body .card__heading:not(#ss-x),
+html body .card__heading:not(#ss-x) a {
+  font-size: var(--ss-text-sm) !important;
+}
+
+html body .card-information > .price:not(#ss-x) {
+  font-size: var(--ss-text-xs) !important;
+}
