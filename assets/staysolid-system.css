@@ -3751,3 +3751,41 @@ html body .ss-options input[type="radio"]:checked + label:not(#ss-x) {
   background-color: #3a3a37 !important;
   color: #ffffff !important;
 }
+
+/* 57. NAV GLINT: THE OLD "SLIDE TO UNLOCK" LIGHT --------------------------
+   A soft band of light sweeps left to right across the nav words, one
+   beam for the whole bar, every 4.2s (1.9s across, then a rest) -- at
+   rest and while scrolling. The words sit a step under full ink
+   (#f2f1ec mixed 82% into the bar's #111111) so the beam reads; at its
+   peak a word is white. The beam is the words' own paint (background-
+   clip: text), so only the letters light up, never the bar. Each word
+   knows its place in the bar (--ss-glint-x, --ss-glint-w: assets/
+   ss-glint.js), so the band runs straight through all of them.
+   Reduced motion: no beam, plain ink. */
+@media (prefers-reduced-motion: no-preference) {
+  html body .ss-nav :is(.ss-nav__word, .ss-nav__count) {
+    --ss-glint-band: 110px;
+    --ss-glint-base: color-mix(in srgb, var(--ss-ink-nav) 82%, #111111);
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.55) 30%, #ffffff 50%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(var(--ss-glint-base), var(--ss-glint-base));
+    background-size: var(--ss-glint-band) 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: calc(-1 * var(--ss-glint-band) - var(--ss-glint-x, 0px)) 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ss-glint 4.2s linear infinite;
+  }
+
+  @keyframes ss-glint {
+    0% {
+      background-position: calc(-1 * var(--ss-glint-band) - var(--ss-glint-x, 0px)) 0, 0 0;
+    }
+    45%,
+    100% {
+      background-position: calc(var(--ss-glint-w, 400px) - var(--ss-glint-x, 0px)) 0, 0 0;
+    }
+  }
+}
